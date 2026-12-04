@@ -20,6 +20,20 @@
   --color-ink-soft: #594334;
   --color-mist: #cbc2b0;
 
+  /* Paleta tomada de la pintura:
+     Friedrich (niebla, pizarra), Lancret (bermellón, óxido, follaje),
+     Menzel (luz de vela, ámbar, umbría del salón). */
+  --color-fog: #d9dcd8;
+  --color-slate: #3d4752;
+  --color-slate-deep: #1c232c;
+  --color-vermilion: #c2462c;
+  --color-rust: #9b4a22;
+  --color-sage: #4f5a3a;
+  --color-foliage: #262b1b;
+  --color-candle: #f1c56e;
+  --color-amber: #b9772f;
+  --color-umber: #1d140d;
+
   --font-display: var(--font-bodoni), "Didot", "Bodoni 72", serif;
   --font-serif: var(--font-garamond), "Garamond", "Georgia", serif;
   --font-script: var(--font-pinyon), cursive;
@@ -30,6 +44,20 @@
 @layer base {
   @view-transition {
     navigation: auto;
+  }
+
+  /* El título del cuaderno viaja entre la tarjeta y el artículo */
+  ::view-transition-group(*) {
+    animation-duration: 0.55s;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
   }
 
   html {
@@ -180,7 +208,7 @@
       .staff-scroll .staff-line {
         animation: staff-ink linear both;
         animation-timeline: view();
-        animation-range: entry 10% cover 40%;
+        animation-range: entry 0% entry 100%;
       }
     }
   }
@@ -234,6 +262,322 @@
   .btn:disabled {
     opacity: 0.6;
     cursor: progress;
+  }
+}
+
+@layer components {
+  /* ——— Superficies pictóricas ——— */
+
+  /* Cielo romántico (Friedrich): pizarra arriba, banco de niebla, horizonte cálido */
+  .oil-sky {
+    background-color: var(--color-slate-deep);
+    background-image:
+      radial-gradient(60% 40% at 78% 58%, color-mix(in oklab, var(--color-candle) 22%, transparent) 0%, transparent 70%),
+      radial-gradient(120% 50% at 50% 72%, color-mix(in oklab, var(--color-fog) 26%, transparent) 0%, transparent 65%),
+      radial-gradient(80% 60% at 15% 10%, color-mix(in oklab, var(--color-claret) 40%, transparent) 0%, transparent 70%),
+      linear-gradient(180deg, var(--color-nocturne) 0%, var(--color-slate-deep) 45%, var(--color-slate) 100%);
+  }
+
+  /* Bancos de niebla que derivan muy despacio */
+  .fog-bank {
+    position: absolute;
+    inset: auto -20% 0 -20%;
+    height: 55%;
+    pointer-events: none;
+    background:
+      radial-gradient(40% 50% at 20% 70%, color-mix(in oklab, var(--color-fog) 30%, transparent) 0%, transparent 70%),
+      radial-gradient(35% 45% at 60% 80%, color-mix(in oklab, var(--color-fog) 24%, transparent) 0%, transparent 70%),
+      radial-gradient(30% 40% at 90% 65%, color-mix(in oklab, var(--color-fog) 20%, transparent) 0%, transparent 70%);
+    filter: blur(18px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fog-bank {
+      animation: fog-drift 70s ease-in-out infinite alternate;
+    }
+    .fog-bank.is-slow {
+      animation-duration: 110s;
+      animation-direction: alternate-reverse;
+    }
+  }
+
+  /* Follaje otoñal de Lancret: verde oliva hundido con luces de óxido */
+  .fete {
+    background-color: var(--color-foliage);
+    background-image:
+      radial-gradient(55% 45% at 85% 20%, color-mix(in oklab, var(--color-candle) 18%, transparent) 0%, transparent 70%),
+      radial-gradient(50% 55% at 10% 15%, color-mix(in oklab, var(--color-rust) 55%, transparent) 0%, transparent 70%),
+      radial-gradient(60% 50% at 70% 100%, color-mix(in oklab, var(--color-vermilion) 22%, transparent) 0%, transparent 70%),
+      linear-gradient(160deg, var(--color-sage) 0%, var(--color-foliage) 60%, var(--color-umber) 100%);
+  }
+
+  /* Salón a la luz de las velas (Menzel) */
+  .salon {
+    background-color: var(--color-umber);
+    background-image:
+      radial-gradient(38% 30% at 50% 4%, color-mix(in oklab, var(--color-candle) 42%, transparent) 0%, transparent 75%),
+      radial-gradient(70% 50% at 50% 30%, color-mix(in oklab, var(--color-amber) 30%, transparent) 0%, transparent 75%),
+      radial-gradient(60% 40% at 0% 80%, color-mix(in oklab, var(--color-claret) 45%, transparent) 0%, transparent 70%),
+      linear-gradient(180deg, #2a1a10 0%, var(--color-umber) 100%);
+  }
+
+  /* Suelo de mármol en damero, en perspectiva, como el salón de Sanssouci */
+  .marble-floor {
+    position: absolute;
+    inset: auto -30% 0 -30%;
+    height: 42%;
+    transform-origin: 50% 100%;
+    transform: perspective(520px) rotateX(62deg);
+    background-image: conic-gradient(
+      color-mix(in oklab, var(--color-candle) 16%, transparent) 25%,
+      transparent 0 50%,
+      color-mix(in oklab, var(--color-candle) 16%, transparent) 0 75%,
+      transparent 0
+    );
+    background-size: 7rem 7rem;
+    mask-image: linear-gradient(to top, black 0%, transparent 95%);
+    pointer-events: none;
+  }
+
+  /* Pintura de fondo: una capa de óleo lejana, fundida con el color de la sección */
+  .painted-veil {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    mix-blend-mode: luminosity;
+  }
+
+  /* Marco tallado en pan de oro: biselado con luz arriba-izquierda */
+  .carved-frame {
+    position: relative;
+    padding: 0.85rem;
+    background:
+      linear-gradient(135deg, #f3dc9a 0%, var(--color-gilt) 22%, #7a5a22 48%, var(--color-gilt-bright) 70%, #6d4f1d 100%);
+    box-shadow:
+      0 1px 0 0 rgb(255 240 200 / 0.35) inset,
+      0 30px 60px -28px rgb(0 0 0 / 0.85),
+      0 10px 18px -10px rgb(0 0 0 / 0.6);
+  }
+
+  .carved-frame > .carved-frame-inner {
+    position: relative;
+    box-shadow:
+      0 0 0 1px #5a411a,
+      0 0 0 4px color-mix(in oklab, var(--color-gilt-bright) 80%, transparent),
+      0 0 0 5px #5a411a,
+      inset 0 2px 10px rgb(0 0 0 / 0.55);
+  }
+
+  .carved-frame.is-oval,
+  .carved-frame.is-oval > .carved-frame-inner,
+  .carved-frame.is-oval img {
+    border-radius: 50%;
+  }
+
+  /* Placa de museo bajo un cuadro */
+  .museum-plate {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    background: linear-gradient(180deg, #e9cf8c 0%, var(--color-gilt) 55%, #9c7a35 100%);
+    color: var(--color-ink);
+    box-shadow:
+      0 1px 0 rgb(255 245 210 / 0.6) inset,
+      0 6px 12px -6px rgb(0 0 0 / 0.7);
+  }
+
+  /* Trazo caligráfico que se dibuja como tinta */
+  .ink-stroke {
+    stroke-dasharray: var(--len, 1200);
+    stroke-dashoffset: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ink-stroke.on-load {
+      animation: ink-write 3.2s var(--ease-out-expo) both;
+      animation-delay: var(--delay, 0.3s);
+    }
+
+    @supports (animation-timeline: view()) {
+      .ink-stroke.on-view {
+        animation: ink-write linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 30%;
+      }
+    }
+  }
+
+  /* Laca negra de piano de cola, con reflejo de vela */
+  .lacquer {
+    background-color: #0a0706;
+    background-image:
+      radial-gradient(50% 35% at 50% 0%, color-mix(in oklab, var(--color-candle) 14%, transparent) 0%, transparent 80%),
+      linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.035) 42%, transparent 52%),
+      linear-gradient(180deg, #120d0a 0%, #050302 100%);
+  }
+
+  .piano-case {
+    padding: 0 clamp(0.6rem, 2vw, 1.4rem);
+    background: linear-gradient(180deg, #1b130e 0%, #0a0605 100%);
+    border-radius: 6px 6px 2px 2px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.08),
+      0 40px 80px -30px rgb(0 0 0 / 0.95);
+  }
+
+  .fallboard {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 5.5rem;
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 0.06) 0%, transparent 30%),
+      linear-gradient(180deg, #17100c 0%, #0c0806 100%);
+    border-bottom: 1px solid color-mix(in oklab, var(--color-gilt) 40%, transparent);
+  }
+
+  .fallboard-note {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    translate: 0 -50%;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease-out-expo);
+  }
+
+  .fallboard-note[data-on] {
+    opacity: 1;
+    transition-duration: 0.08s;
+  }
+
+  /* Pliegues del telón de terciopelo */
+  .curtain-side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: -1;
+    width: clamp(2.5rem, 9vw, 9rem);
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / 0.55) 0%, transparent 100%),
+      repeating-linear-gradient(
+        90deg,
+        #2a0710 0,
+        var(--color-claret) 1.1rem,
+        #7a2236 1.6rem,
+        var(--color-claret) 2.1rem,
+        #2a0710 3.2rem
+      );
+    mask-image: linear-gradient(90deg, black 55%, transparent 100%);
+  }
+
+  /* Tarjeta del cuaderno: se eleva un poco, como un cuadro que se descuelga */
+  .post-card > .carved-frame {
+    transition:
+      translate 0.5s var(--ease-out-expo),
+      box-shadow 0.5s var(--ease-out-expo);
+  }
+
+  @media (hover: hover) {
+    .post-card:hover > .carved-frame {
+      translate: 0 -0.35rem;
+      box-shadow:
+        0 1px 0 0 rgb(255 240 200 / 0.35) inset,
+        0 40px 70px -30px rgb(36 23 15 / 0.7),
+        0 14px 22px -12px rgb(36 23 15 / 0.45);
+    }
+  }
+
+  /* ——— Teclado ——— */
+  .keys {
+    --white-w: calc(100% / var(--whites));
+    position: relative;
+    display: flex;
+    height: clamp(7.5rem, 16vw, 11rem);
+    padding: 0 0 0.6rem;
+    background: linear-gradient(180deg, #120c07 0%, #2b1c10 100%);
+    box-shadow:
+      inset 0 10px 14px -8px rgb(0 0 0 / 0.9),
+      0 1px 0 color-mix(in oklab, var(--color-gilt) 50%, transparent);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .key-white {
+    position: relative;
+    flex: 1 1 0;
+    margin: 0 1px;
+    border-radius: 0 0 5px 5px;
+    background: linear-gradient(180deg, #e6dcc5 0%, #f7f0de 18%, #efe5cd 88%, #d8caa9 100%);
+    box-shadow:
+      inset 0 -6px 0 0 #cdbd98,
+      inset 0 -7px 0 0 #b9a77c,
+      0 2px 2px rgb(0 0 0 / 0.5);
+    transition:
+      transform 90ms ease-out,
+      box-shadow 90ms ease-out,
+      background 160ms ease-out;
+    transform-origin: 50% 0;
+  }
+
+  .key-black {
+    position: absolute;
+    top: 0;
+    z-index: 2;
+    width: calc(var(--white-w) * 0.6);
+    height: 62%;
+    margin-left: calc(var(--white-w) * -0.3);
+    border-radius: 0 0 3px 3px;
+    background: linear-gradient(180deg, #2a2220 0%, #0d0907 70%, #251c18 100%);
+    box-shadow:
+      inset 1px 0 0 rgb(255 255 255 / 0.1),
+      inset 0 -5px 0 0 #3a2e28,
+      0 4px 5px rgb(0 0 0 / 0.65);
+    transition:
+      transform 90ms ease-out,
+      box-shadow 90ms ease-out;
+    transform-origin: 50% 0;
+  }
+
+  .key-white[data-down],
+  .key-white:active {
+    transform: scaleY(0.985);
+    background: linear-gradient(180deg, #d8c9a3 0%, #f1dfa8 30%, var(--color-candle) 100%);
+    box-shadow:
+      inset 0 -3px 0 0 #b99d5c,
+      0 1px 1px rgb(0 0 0 / 0.5);
+  }
+
+  .key-black[data-down],
+  .key-black:active {
+    transform: scaleY(0.97);
+    background: linear-gradient(180deg, #3a2a1c 0%, #6b4a1e 80%, var(--color-gilt) 100%);
+    box-shadow: inset 0 -2px 0 0 #3a2e28, 0 2px 2px rgb(0 0 0 / 0.6);
+  }
+
+  .key-white:focus-visible,
+  .key-black:focus-visible {
+    outline-offset: -4px;
+  }
+}
+
+@keyframes fog-drift {
+  from {
+    transform: translateX(-4%);
+  }
+  to {
+    transform: translateX(4%);
+  }
+}
+
+@keyframes ink-write {
+  from {
+    stroke-dashoffset: var(--len, 1200);
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }
 

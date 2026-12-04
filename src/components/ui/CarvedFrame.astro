@@ -1,0 +1,48 @@
+---
+/**
+ * Marco tallado en pan de oro con cartelas en las esquinas.
+ * shape="oval" para el retrato en camafeo.
+ */
+interface Props {
+  class?: string;
+  innerClass?: string;
+  shape?: "rect" | "oval";
+  corners?: boolean;
+}
+
+const { class: className = "", innerClass = "", shape = "rect", corners = shape === "rect" } = Astro.props;
+// Voluta de esquina (arriba-izquierda); las otras tres son rotaciones.
+const scroll =
+  "M2 30 C2 12, 12 2, 30 2 M8 30 C8 16, 16 8, 30 8 M30 2 C40 2, 44 10, 38 14 C34 17, 29 13, 32 10 M2 30 C2 40, 10 44, 14 38 C17 34, 13 29, 10 32";
+---
+
+<div class:list={["carved-frame", shape === "oval" && "is-oval", className]}>
+  <div class:list={["carved-frame-inner", innerClass]}>
+    <slot />
+  </div>
+  {
+    corners &&
+      ["0", "90", "180", "270"].map((deg) => (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 46 46"
+          fill="none"
+          stroke="#5a411a"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          class="pointer-events-none absolute h-11 w-11"
+          style={{
+            top: deg === "0" || deg === "90" ? "-0.65rem" : "auto",
+            bottom: deg === "180" || deg === "270" ? "-0.65rem" : "auto",
+            left: deg === "0" || deg === "270" ? "-0.65rem" : "auto",
+            right: deg === "90" || deg === "180" ? "-0.65rem" : "auto",
+            transform: `rotate(${deg}deg)`,
+          }}
+        >
+          <path d={scroll} stroke="#f3dc9a" stroke-width="3.2" opacity="0.9" />
+          <path d={scroll} />
+          <path d="M20 20 L25 15 L30 20 L25 25 Z" transform="translate(-8 -8)" fill="#f3dc9a" stroke="#5a411a" stroke-width="1" />
+        </svg>
+      ))
+  }
+</div>

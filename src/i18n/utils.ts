@@ -41,3 +41,8 @@ export function readingMinutes(text = ""): number {
 export function quote(text: string, lang: Lang): string {
   return lang === "es" ? `«${text}»` : `“${text}”`;
 }
+
+/** Ruta pública del dossier en PDF de cada idioma. */
+export function dossierPath(lang: Lang): string {
+  return lang === "es" ? "/valeria-ayala-dossier.pdf" : "/en/valeria-ayala-dossier-en.pdf";
+}

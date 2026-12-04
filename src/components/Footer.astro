@@ -2,7 +2,7 @@
 import Staff from "@/components/ui/Staff.astro";
 import { getProfile } from "@/data/profile";
 import type { Lang } from "@/i18n/ui";
-import { localizePath, useTranslations } from "@/i18n/utils";
+import { dossierPath, localizePath, useTranslations } from "@/i18n/utils";
 
 interface Props {
   lang: Lang;
@@ -29,6 +29,7 @@ const year = new Date().getFullYear();
       <ul class="flex flex-wrap gap-x-6 gap-y-2 font-display text-[0.95rem]">
         <li><a class="hover:text-gilt-bright" href={localizePath("/", lang)}>{t.nav.home}</a></li>
         <li><a class="hover:text-gilt-bright" href={localizePath("/blog/", lang)}>{t.nav.blog}</a></li>
+        <li><a class="hover:text-gilt-bright" href={dossierPath(lang)} download>{t.nav.dossier}</a></li>
         <li><a class="hover:text-gilt-bright" href={`mailto:${profile.email}`}>{profile.email}</a></li>
       </ul>
     </div>

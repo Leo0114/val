@@ -22,3 +22,8 @@ export async function getTranslation(
   const [match] = await getCollection("blog", ({ data }) => data.lang === lang && data.translationKey === key && !data.draft);
   return match;
 }
+
+/** Nombre de view transition compartido entre la tarjeta y el título del artículo. */
+export function postTransitionName(post: CollectionEntry<"blog">): string {
+  return `post-${postSlug(post).replace(/[^a-z0-9-]/gi, "")}`;
+}

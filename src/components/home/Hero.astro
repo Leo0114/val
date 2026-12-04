@@ -1,10 +1,13 @@
 ---
 import { Image } from "astro:assets";
 import portrait from "@/assets/val.jpg";
+import wanderer from "@/assets/romanticismo.webp";
+import CarvedFrame from "@/components/ui/CarvedFrame.astro";
+import Flourish from "@/components/ui/Flourish.astro";
 import Staff from "@/components/ui/Staff.astro";
 import { getProfile } from "@/data/profile";
 import type { Lang } from "@/i18n/ui";
-import { useTranslations } from "@/i18n/utils";
+import { dossierPath, useTranslations } from "@/i18n/utils";
 
 interface Props {
   lang: Lang;
@@ -18,60 +21,128 @@ const givenName = profile.shortName.split(" ")[0];
 const surnames = profile.fullName.split(" ").slice(-2).join(" ");
 ---
 
-<section aria-labelledby="hero-title" class="stage-night relative isolate overflow-hidden">
+<section
+  aria-labelledby="hero-title"
+  class="oil-sky relative isolate overflow-hidden"
+>
+  <!-- Óleo lejano: el mar de niebla de Friedrich, fundido con el cielo -->
+  <Image
+    src={wanderer}
+    alt=""
+    width={250}
+    loading="eager"
+    class="painted-veil -z-10 scale-110 object-[50%_40%] opacity-30 blur-[3px] [mask-image:radial-gradient(75%_70%_at_68%_45%,black_20%,transparent_80%)]"
+  />
+  <div class="fog-bank -z-10" aria-hidden="true"></div>
   <div
-    class="mx-auto grid max-w-7xl gap-12 px-5 pt-10 pb-20 sm:px-8 md:pt-16 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pt-20 lg:pb-28"
+    class="fog-bank is-slow -z-10 bottom-[12%] opacity-70"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Ligadura de fraseo: un legato que cruza el cielo -->
+  <svg
+    class="pointer-events-none absolute inset-x-0 top-[8%] -z-10 h-[70%] w-full text-gilt/35"
+    viewBox="0 0 1200 500"
+    preserveAspectRatio="none"
+    fill="none"
+    aria-hidden="true"
   >
-    <div class="order-2 lg:order-1 lg:col-span-7">
+    <path
+      d="M -40 380 C 180 120, 420 80, 640 200 S 1000 420, 1260 140"
+      stroke="currentColor"
+      stroke-width="1.2"
+      class="ink-stroke on-load"
+      style="--len:1700;--delay:0.6s"
+    ></path>
+    <path
+      d="M -40 400 C 190 150, 420 110, 640 225 S 1000 445, 1260 170"
+      stroke="currentColor"
+      stroke-width="0.6"
+      class="ink-stroke on-load"
+      style="--len:1700;--delay:0.9s"
+    ></path>
+  </svg>
+
+  <div class="mx-auto grid max-w-7xl gap-10 px-5 pt-10 pb-14 sm:px-8 md:pt-16 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pt-20 lg:pb-20">
+    <div class="order-2 lg:order-1 lg:col-span-8">
       <h1 id="hero-title" class="font-normal">
         <span class="sr-only">{profile.fullName} — </span>
         <span
           aria-hidden="true"
-          class="block font-script text-[clamp(4.75rem,19vw,10.5rem)] leading-[0.85] text-gilt [text-shadow:0_4px_30px_rgb(201_162_78/0.25)]"
+          class="block font-script text-[clamp(4.75rem,17vw,9.5rem)] leading-[0.9] text-gilt-bright [text-shadow:0_6px_40px_rgb(241_197_110/0.3)]"
         >
           {givenName}
         </span>
         <span
           aria-hidden="true"
-          class="mt-3 block pl-[0.1em] font-display text-[clamp(1.6rem,6.2vw,3.6rem)] leading-none font-medium tracking-[0.16em] text-vellum uppercase"
+          class="mt-2 block pl-[0.1em] font-display text-[clamp(1.5rem,5.6vw,3.4rem)] leading-none font-medium tracking-[0.16em] text-vellum uppercase"
         >
           {surnames}
         </span>
       </h1>
 
-      <p class="smallcaps mt-6 text-lg text-gilt-bright sm:text-xl">{t.hero.roles}</p>
+      <Flourish
+        draw="load"
+        delay="1s"
+        class="mt-6 h-7 w-56 text-gilt sm:w-72 lg:ml-0"
+      />
 
-      <p class="mt-6 max-w-[38rem] text-xl leading-relaxed text-mist sm:text-[1.35rem]">{t.hero.lede}</p>
+      <p class="smallcaps mt-5 text-lg text-candle sm:text-xl">
+        {t.hero.roles}
+      </p>
 
-      <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-        <a href="#contacto" class="btn btn-gilt">{t.hero.ctaPrimary}</a>
-        <a href="#investigacion" class="btn btn-outline">{t.hero.ctaSecondary}</a>
+      <p class="mt-5 max-w-[38rem] text-xl leading-relaxed text-fog sm:text-[1.3rem]">
+        {t.hero.lede}
+      </p>
+
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+        <a href="#contacto" class="btn btn-gilt">
+          {t.hero.ctaPrimary}
+        </a>
+        <a href={dossierPath(lang)} download class="btn btn-outline group">
+          <svg
+            class="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 1.5v9M4 7l4 4 4-4M2 14.5h12"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+          {t.dossier.download}
+          <span class="sr-only">(PDF)</span>
+        </a>
+        <a
+          href="#investigacion"
+          class="ink-link self-start py-2 font-display text-lg text-gilt-bright italic sm:ml-2 sm:self-center"
+        >
+          {t.hero.ctaSecondary}
+        </a>
       </div>
     </div>
 
-    <figure class="order-1 mx-auto flex flex-col items-center lg:order-2 lg:col-span-5">
-      <div
-        class="rounded-[50%] border border-gilt p-2.5 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.9)] sm:p-3"
-      >
-        <div class="rounded-[50%] border border-gilt/60 p-1.5">
-          <Image
-            src={portrait}
-            alt={t.hero.portraitAlt}
-            widths={[320, 480, 640]}
-            sizes="(min-width: 1024px) 22rem, 64vw"
-            loading="eager"
-            fetchpriority="high"
-            class="aspect-[3/4] w-[min(64vw,22rem)] rounded-[50%] object-cover object-[46%_22%] [filter:sepia(0.22)_saturate(0.85)_contrast(1.06)]"
-          />
-        </div>
-      </div>
-      <figcaption class="mt-5 flex items-center gap-3 text-mist">
-        <span class="h-px w-8 bg-gilt/60" aria-hidden="true"></span>
-        <span class="smallcaps text-base">{t.hero.plate}</span>
-        <span class="h-px w-8 bg-gilt/60" aria-hidden="true"></span>
+    <figure class="order-1 mx-auto flex flex-col items-center lg:order-2 lg:col-span-4">
+      <CarvedFrame shape="oval" class="p-2.5">
+        <Image
+          src={portrait}
+          alt={t.hero.portraitAlt}
+          widths={[240, 360, 480]}
+          sizes="(min-width: 1024px) 14rem, 44vw"
+          loading="eager"
+          fetchpriority="high"
+          class="aspect-[3/4] w-[min(44vw,14rem)] object-cover object-[46%_28%] [filter:sepia(0.28)_saturate(0.8)_contrast(1.05)]"
+        />
+      </CarvedFrame>
+      <figcaption class="museum-plate mt-5 font-display text-sm italic">
+        {t.hero.plate}
       </figcaption>
     </figure>
   </div>
 
-  <Staff animate="load" class="h-10 px-5 text-gilt/45 sm:h-12 sm:px-8" />
+  <Staff animate="load" class="h-10 px-5 text-gilt/40 sm:h-12 sm:px-8" />
 </section>

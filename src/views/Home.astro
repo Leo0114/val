@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import Hero from "@/components/home/Hero.astro";
+import Recital from "@/components/home/Recital.astro";
 import ProgrammeBand from "@/components/home/ProgrammeBand.astro";
 import About from "@/components/home/About.astro";
 import Education from "@/components/home/Education.astro";
@@ -42,6 +43,7 @@ const personSchema = {
 <Layout lang={lang}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
   <Hero lang={lang} />
+  <Recital lang={lang} />
   <ProgrammeBand lang={lang} />
   <About lang={lang} />
   <Education lang={lang} />

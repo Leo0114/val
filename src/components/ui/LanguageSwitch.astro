@@ -13,17 +13,17 @@ const t = useTranslations(lang);
 const codes = Object.keys(languages) as Lang[];
 ---
 
-<nav aria-label={t.a11y.language} class:list={["flex items-center gap-1 font-display text-sm", className]}>
+<nav aria-label={t.a11y.language} class:list={["flex items-center gap-1.5 font-display text-[0.95rem] tracking-[0.08em]", className]}>
   {
     codes.map((code, index) => (
       <>
         {index > 0 && (
-          <span aria-hidden="true" class="text-gilt-dim">
+          <span aria-hidden="true" class="text-gilt/60">
             /
           </span>
         )}
         {code === lang ? (
-          <span aria-current="true" class="px-1.5 py-2 text-gilt-bright">
+          <span aria-current="true" class="museum-plate px-2 py-0.5 leading-snug">
             {languages[code].short}
           </span>
         ) : (
@@ -31,7 +31,7 @@ const codes = Object.keys(languages) as Lang[];
             href={alternates[code]}
             hreflang={code}
             lang={code}
-            class="px-1.5 py-2 text-mist transition-colors hover:text-vellum"
+            class="px-1.5 py-2 text-vellum/80 underline decoration-gilt/0 underline-offset-4 transition-colors hover:text-candle hover:decoration-gilt"
           >
             <span class="sr-only">{languages[code].name}</span>
             <span aria-hidden="true">{languages[code].short}</span>

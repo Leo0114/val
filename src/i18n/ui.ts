@@ -27,8 +27,18 @@ interface Movement {
 
 interface Dictionary {
   meta: { title: string; description: string; blogTitle: string; blogDescription: string };
-  a11y: { skip: string; openMenu: string; closeMenu: string; backToTop: string; language: string; mainNav: string };
-  nav: { home: string; blog: string; contact: string };
+  a11y: { skip: string; openMenu: string; closeMenu: string; language: string; mainNav: string };
+  nav: { home: string; blog: string; contact: string; dossier: string };
+  dossier: { download: string; note: string };
+  recital: {
+    title: string;
+    text: string;
+    play: string;
+    groupLabel: string;
+    noteNames: string[];
+    sharp: string;
+  };
+  paintings: Record<"friedrich" | "lancret" | "menzel", { title: string; artist: string; year: string; alt: string }>;
   programme: { title: string; venue: string } & Record<SectionId, Movement>;
   hero: {
     roles: string;
@@ -104,11 +114,42 @@ export const ui: Record<Lang, Dictionary> = {
       skip: "Saltar al contenido",
       openMenu: "Abrir programa",
       closeMenu: "Cerrar programa",
-      backToTop: "Volver al inicio",
       language: "Idioma",
       mainNav: "Navegación principal",
     },
-    nav: { home: "Inicio", blog: "Cuaderno", contact: "Escribirle" },
+    nav: { home: "Inicio", blog: "Cuaderno", contact: "Escribirle", dossier: "Dossier PDF" },
+    dossier: {
+      download: "Descargar dossier",
+      note: "PDF · trayectoria completa",
+    },
+    recital: {
+      title: "Toque una tecla",
+      text: "Este es su instrumento. Arrastre sobre las teclas para un glissando, o deje que suene «Maria», de West Side Story de Leonard Bernstein.",
+      play: "Escuchar «Maria»",
+      groupLabel: "Teclado de piano de dos octavas",
+      noteNames: ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si"],
+      sharp: "sostenido",
+    },
+    paintings: {
+      friedrich: {
+        title: "El caminante sobre el mar de nubes",
+        artist: "Caspar David Friedrich",
+        year: "c. 1818",
+        alt: "Un caminante de espaldas sobre una roca contempla un mar de niebla entre montañas.",
+      },
+      lancret: {
+        title: "La Camargo bailando",
+        artist: "Nicolas Lancret",
+        year: "c. 1730",
+        alt: "Una bailarina con vestido bermellón danza en un claro del bosque mientras un grupo de músicos toca.",
+      },
+      menzel: {
+        title: "Concierto de flauta en Sanssouci",
+        artist: "Adolph Menzel",
+        year: "1850–1852",
+        alt: "Concierto de cámara en un salón iluminado por velas y un candelabro de cristal.",
+      },
+    },
     programme: {
       title: "Programa",
       venue: "Oviedo · Temporada 2026–2027",
@@ -132,7 +173,7 @@ export const ui: Record<Lang, Dictionary> = {
     about: {
       paragraphs: [
         "Valeria Ayala es pianista y maestra de piano mexicana. Se formó en el Instituto Universitario de Bellas Artes de la Universidad de Colima, donde obtuvo la Licenciatura en Música con mención honorífica con una tesis sobre el descriptivismo en las Piezas líricas para piano de Edvard Grieg.",
-        "Desde 2022 enseña piano en Colima y ha llevado su trabajo a coloquios, simposios, conversatorios y medios de divulgación. Hoy vive en Oviedo, donde cursa el Máster Universitario en Patrimonio Musical: el siguiente movimiento hacia una carrera como investigadora.",
+        "Desde 2022 enseña piano en Colima y ha llevado su trabajo a coloquios, simposios, conversatorios y medios de divulgación.",
       ],
       voices: [
         {
@@ -254,11 +295,42 @@ export const ui: Record<Lang, Dictionary> = {
       skip: "Skip to content",
       openMenu: "Open programme",
       closeMenu: "Close programme",
-      backToTop: "Back to top",
       language: "Language",
       mainNav: "Main navigation",
     },
-    nav: { home: "Home", blog: "Notebook", contact: "Get in touch" },
+    nav: { home: "Home", blog: "Notebook", contact: "Get in touch", dossier: "PDF dossier" },
+    dossier: {
+      download: "Download dossier",
+      note: "PDF · full career record",
+    },
+    recital: {
+      title: "Play a key",
+      text: "This is her instrument. Drag across the keys for a glissando, or let “Maria” from Leonard Bernstein’s West Side Story play.",
+      play: "Listen to “Maria”",
+      groupLabel: "Two-octave piano keyboard",
+      noteNames: ["C", "D", "E", "F", "G", "A", "B"],
+      sharp: "sharp",
+    },
+    paintings: {
+      friedrich: {
+        title: "Wanderer above the Sea of Fog",
+        artist: "Caspar David Friedrich",
+        year: "c. 1818",
+        alt: "A wanderer seen from behind stands on a rock above a sea of fog between mountains.",
+      },
+      lancret: {
+        title: "La Camargo Dancing",
+        artist: "Nicolas Lancret",
+        year: "c. 1730",
+        alt: "A dancer in a vermilion dress dances in a woodland clearing while a group of musicians plays.",
+      },
+      menzel: {
+        title: "Flute Concert at Sanssouci",
+        artist: "Adolph Menzel",
+        year: "1850–1852",
+        alt: "A chamber concert in a salon lit by candles and a crystal chandelier.",
+      },
+    },
     programme: {
       title: "Programme",
       venue: "Oviedo · 2026–2027 Season",
@@ -282,7 +354,7 @@ export const ui: Record<Lang, Dictionary> = {
     about: {
       paragraphs: [
         "Valeria Ayala is a Mexican pianist and piano teacher. She trained at the University Institute of Fine Arts of the University of Colima, where she earned her Bachelor of Music with honorable mention for a thesis on descriptivism in Edvard Grieg’s Lyric Pieces for piano.",
-        "She has taught piano in Colima since 2022 and has brought her work to colloquia, symposia, panels and public outreach. She now lives in Oviedo, where she is pursuing a Master’s Degree in Musical Heritage — the next movement towards a career in research.",
+        "She has taught piano in Colima since 2022 and has brought her work to colloquia, symposia, panels and public outreach.",
       ],
       voices: [
         {

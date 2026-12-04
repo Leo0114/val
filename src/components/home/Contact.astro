@@ -3,7 +3,7 @@ import ContactForm from "@/components/contact/ContactForm";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { getProfile } from "@/data/profile";
 import type { Lang } from "@/i18n/ui";
-import { useTranslations } from "@/i18n/utils";
+import { dossierPath, useTranslations } from "@/i18n/utils";
 
 interface Props {
   lang: Lang;
@@ -32,6 +32,24 @@ const { email } = getProfile(lang);
           <dd class="mt-1 font-display text-xl text-ink sm:text-2xl">{t.contact.location}</dd>
         </div>
       </dl>
+
+      <a
+        href={dossierPath(lang)}
+        download
+        class="group mt-12 flex items-center gap-5 border border-ink/25 p-5 transition-colors duration-300 hover:border-claret hover:bg-vellum-deep/60"
+      >
+        <span class="flex h-16 w-12 shrink-0 flex-col items-center justify-center border border-claret/60 bg-vellum-deep text-claret shadow-[0_8px_16px_-10px_rgb(36_23_15/0.6)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-2">
+          <span class="font-script text-2xl leading-none">V</span>
+          <span class="smallcaps text-[0.6rem]">PDF</span>
+        </span>
+        <span>
+          <span class="block font-display text-xl text-ink">{t.dossier.download}</span>
+          <span class="block text-base text-ink-soft italic">{t.dossier.note}</span>
+        </span>
+        <svg class="ml-auto h-5 w-5 shrink-0 text-claret transition-transform duration-300 group-hover:translate-y-0.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 1.5v9M4 7l4 4 4-4M2 14.5h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
     </div>
 
     <div class="relative lg:col-span-7 lg:border-l lg:border-ink/20 lg:pl-12">

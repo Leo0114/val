@@ -1,4 +1,6 @@
 ---
+import CarvedFrame from "@/components/ui/CarvedFrame.astro";
+import Flourish from "@/components/ui/Flourish.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import PostList from "@/components/blog/PostList.astro";
 import { activitiesBy, getProfile } from "@/data/profile";
@@ -29,21 +31,29 @@ const posts = (await getPosts(lang)).slice(0, 3);
 
     {
       thesis && (
-        <figure class="mt-16 border border-claret p-2 sm:p-3">
-          <div class="border border-claret/50 px-6 py-12 text-center sm:px-14 sm:py-16">
+        <CarvedFrame class="mt-16" innerClass="bg-vellum px-6 py-12 text-center sm:px-14 sm:py-16">
+          <figure>
             <figcaption class="smallcaps text-claret">{t.research.thesisLabel}</figcaption>
             <p class="mx-auto mt-6 max-w-[24ch] font-display text-3xl leading-[1.15] text-ink italic sm:text-5xl">
               {thesis}
             </p>
-            <div class="mx-auto mt-8 flex w-48 items-center gap-2 text-claret" aria-hidden="true">
-              <span class="h-px flex-1 bg-current" />
-              <span class="h-2 w-2 rotate-45 bg-current" />
-              <span class="h-px flex-1 bg-current" />
-            </div>
+            <Flourish class="mx-auto mt-8 h-7 w-56 text-claret" />
             <p class="mt-6 text-lg text-ink-soft">{profile.fullName}</p>
             <p class="smallcaps mt-1 text-ink-soft">{t.research.thesisNote}</p>
-          </div>
-        </figure>
+          </figure>
+          <svg
+            class="absolute right-5 bottom-5 h-16 w-16 rotate-[-12deg] drop-shadow-[0_4px_6px_rgb(0_0_0/0.35)] sm:right-8 sm:bottom-8 sm:h-20 sm:w-20"
+            viewBox="0 0 80 80"
+            aria-hidden="true"
+          >
+            <path
+              d="M40 3 C52 4 56 8 64 12 C72 18 77 28 76 40 C77 52 72 62 64 68 C56 75 48 77 40 76 C28 78 18 72 12 64 C5 56 3 48 4 38 C4 26 10 16 18 10 C25 5 32 3 40 3 Z"
+              fill="#7c1d2e"></path>
+            <circle cx="40" cy="40" r="25" fill="none" stroke="#a63a4a" stroke-width="2"></circle>
+            <circle cx="40" cy="40" r="21" fill="none" stroke="#4a0f1a" stroke-width="1"></circle>
+            <text x="40" y="52" text-anchor="middle" font-family="var(--font-pinyon), cursive" font-size="34" fill="#c9566a">V</text>
+          </svg>
+        </CarvedFrame>
       )
     }
 

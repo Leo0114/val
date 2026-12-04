@@ -1,6 +1,7 @@
 ---
 import SectionHeading from "@/components/ui/SectionHeading.astro";
-import Staff from "@/components/ui/Staff.astro";
+import CarvedFrame from "@/components/ui/CarvedFrame.astro";
+import Flourish from "@/components/ui/Flourish.astro";
 import type { Lang } from "@/i18n/ui";
 import { quote, useTranslations } from "@/i18n/utils";
 
@@ -12,20 +13,45 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<section id="bernstein" aria-labelledby="bernstein-titulo" class="velvet relative overflow-hidden">
-  <div class="mx-auto max-w-5xl px-5 py-24 text-center sm:px-8 md:py-36">
+<section id="bernstein" aria-labelledby="bernstein-titulo" class="velvet relative isolate overflow-hidden">
+  <!-- Telón: pliegues laterales y bambalina festoneada con fleco de oro -->
+  <div class="curtain-side left-0" aria-hidden="true"></div>
+  <div class="curtain-side right-0 -scale-x-100" aria-hidden="true"></div>
+  <svg class="absolute inset-x-0 top-0 h-16 w-full sm:h-20" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="valance-fold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2a0710"></stop>
+        <stop offset="0.7" stop-color="#5c1527"></stop>
+        <stop offset="1" stop-color="#3a0b17"></stop>
+      </linearGradient>
+    </defs>
+    <path
+      d="M0 0 H1200 V40 Q1150 80 1100 40 Q1050 80 1000 40 Q950 80 900 40 Q850 80 800 40 Q750 80 700 40 Q650 80 600 40 Q550 80 500 40 Q450 80 400 40 Q350 80 300 40 Q250 80 200 40 Q150 80 100 40 Q50 80 0 40 Z"
+      fill="url(#valance-fold)"></path>
+    <path
+      d="M0 40 Q50 80 100 40 Q150 80 200 40 Q250 80 300 40 Q350 80 400 40 Q450 80 500 40 Q550 80 600 40 Q650 80 700 40 Q750 80 800 40 Q850 80 900 40 Q950 80 1000 40 Q1050 80 1100 40 Q1150 80 1200 40"
+      fill="none"
+      stroke="#c9a24e"
+      stroke-width="2.5"
+      stroke-dasharray="1.5 3"
+      vector-effect="non-scaling-stroke"></path>
+  </svg>
+
+  <div class="relative mx-auto max-w-5xl px-5 pt-32 pb-24 text-center sm:px-8 md:pt-40 md:pb-36">
     <SectionHeading lang={lang} section="bernstein" align="center" />
 
-    <Staff class="mx-auto mt-14 h-8 max-w-md text-gilt/50" barline="single" />
+    <Flourish class="mx-auto mt-12 h-8 w-64 text-gilt" />
 
-    <figure class="mt-14">
-      <blockquote lang={lang}>
-        <p class="mx-auto max-w-[28ch] font-display text-[clamp(1.9rem,5vw,3.5rem)] leading-[1.15] text-vellum italic">
-          {quote(t.bernstein.quote, lang)}
-        </p>
-      </blockquote>
-      <figcaption class="smallcaps mt-8 text-lg text-gilt-bright">— {t.bernstein.cite}</figcaption>
-    </figure>
+    <CarvedFrame class="mt-14" innerClass="bg-claret-deep/90 px-6 py-12 sm:px-14 sm:py-16">
+      <figure>
+        <blockquote lang={lang}>
+          <p class="mx-auto max-w-[28ch] font-display text-[clamp(1.8rem,4.6vw,3.3rem)] leading-[1.15] text-vellum italic">
+            {quote(t.bernstein.quote, lang)}
+          </p>
+        </blockquote>
+        <figcaption class="smallcaps mt-8 text-lg text-gilt-bright">— {t.bernstein.cite}</figcaption>
+      </figure>
+    </CarvedFrame>
 
     <div class="mx-auto mt-16 max-w-[60ch] text-xl leading-relaxed text-mist">
       {t.bernstein.paragraphs.map((p, i) => <p class:list={[i > 0 && "mt-5 text-vellum italic"]}>{p}</p>)}

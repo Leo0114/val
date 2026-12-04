@@ -1,0 +1,220 @@
+---
+/**
+ * Teclado de piano tocable (Do4–Si5). Suena con Web Audio, sin archivos:
+ * tres parciales con caída exponencial y una pequeña reverberación de sala.
+ * Responde al presionar (pointerdown), permite glissando arrastrando
+ * y se toca con teclado (Tab + Enter/Espacio).
+ */
+interface Props {
+  noteNames: string[]; // 7 nombres: Do Re Mi Fa Sol La Si / C D E F G A B
+  sharp: string; // "sostenido" / "sharp"
+  groupLabel: string;
+  id: string;
+  class?: string;
+}
+
+const { noteNames, sharp, groupLabel, id, class: className = "" } = Astro.props;
+
+const octaves = [4, 5];
+const whiteSteps = [0, 2, 4, 5, 7, 9, 11];
+const blackAfter = new Set([0, 1, 3, 4, 5]); // índices de blancas seguidas de negra
+const whites = octaves.flatMap((o) => whiteSteps.map((s, i) => ({ midi: 12 * (o + 1) + s, name: `${noteNames[i]}${o}`, i, o })));
+const totalWhites = whites.length;
+---
+
+<div
+  id={id}
+  role="group"
+  aria-label={groupLabel}
+  class:list={["keys", className]}
+  style={`--whites:${totalWhites}`}
+  data-keyboard
+>
+  {
+    whites.map((w, index) => (
+      <>
+        <button type="button" class="key-white" data-midi={w.midi} aria-label={w.name} />
+        {blackAfter.has(w.i) && (
+          <button
+            type="button"
+            class="key-black"
+            data-midi={w.midi + 1}
+            aria-label={`${noteNames[w.i]}${w.o} ${sharp}`}
+            style={`left: calc(var(--white-w) * ${index + 1})`}
+          />
+        )}
+      </>
+    ))
+  }
+</div>
+
+<script>
+  type Voice = { stop: (when?: number) => void };
+
+  let ctx: AudioContext | null = null;
+  let bus: GainNode | null = null;
+
+  function audio() {
+    if (!ctx) {
+      ctx = new AudioContext();
+      bus = ctx.createGain();
+      bus.gain.value = 0.55;
+
+      // Reverberación de salón: ruido con caída exponencial
+      const len = ctx.sampleRate * 2.4;
+      const ir = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = ir.getChannelData(ch);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2);
+      }
+      const verb = ctx.createConvolver();
+      verb.buffer = ir;
+      const wet = ctx.createGain();
+      wet.gain.value = 0.22;
+      bus.connect(ctx.destination);
+      bus.connect(verb).connect(wet).connect(ctx.destination);
+    }
+    if (ctx.state === "suspended") void ctx.resume();
+    return { ctx, bus: bus! };
+  }
+
+  function play(midi: number, velocity = 0.8): Voice {
+    const { ctx, bus } = audio();
+    const t = ctx.currentTime;
+    const f = 440 * Math.pow(2, (midi - 69) / 12);
+    const decay = Math.max(1.1, 3.4 - (midi - 60) * 0.07);
+
+    const out = ctx.createGain();
+    out.gain.setValueAtTime(0.0001, t);
+    out.gain.exponentialRampToValueAtTime(0.32 * velocity, t + 0.006);
+    out.gain.exponentialRampToValueAtTime(0.0001, t + decay);
+
+    const tone = ctx.createBiquadFilter();
+    tone.type = "lowpass";
+    tone.frequency.setValueAtTime(Math.min(9000, f * 9), t);
+    tone.frequency.exponentialRampToValueAtTime(Math.max(600, f * 2.2), t + 0.9);
+    tone.connect(out).connect(bus);
+
+    const partials: [OscillatorType, number, number][] = [
+      ["triangle", 1, 1],
+      ["sine", 2, 0.42],
+      ["sine", 3.01, 0.16],
+      ["sine", 4.02, 0.06],
+    ];
+    const oscs = partials.map(([type, mult, amp]) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = type;
+      o.frequency.value = f * mult;
+      g.gain.value = amp;
+      o.connect(g).connect(tone);
+      o.start(t);
+      o.stop(t + decay + 0.05);
+      return o;
+    });
+
+    return {
+      stop(when = ctx.currentTime) {
+        out.gain.cancelScheduledValues(when);
+        out.gain.setTargetAtTime(0.0001, when, 0.12);
+        oscs.forEach((o) => o.stop(when + 0.6));
+      },
+    };
+  }
+
+  // «Maria» (Bernstein, West Side Story, 1957): el motivo del tritono
+  // Do–Fa♯–Sol, «Ma-rí-a», en el grave y luego una octava arriba.
+  // [midi, duración en corcheas]; midi 0 = silencio.
+  const MELODY: [number, number][] = [
+    [60, 1], [66, 2], [67, 6], [0, 2],
+    [72, 1], [78, 2], [79, 8],
+  ];
+
+  for (const board of document.querySelectorAll<HTMLElement>("[data-keyboard]")) {
+    const keyFor = (midi: number) => board.querySelector<HTMLElement>(`[data-midi="${midi}"]`);
+    const voices = new Map<number, Voice>();
+
+    const press = (key: HTMLElement, velocity = 0.8) => {
+      const midi = Number(key.dataset.midi);
+      voices.get(midi)?.stop();
+      voices.set(midi, play(midi, velocity));
+      key.setAttribute("data-down", "");
+      board.dispatchEvent(new CustomEvent("note", { detail: key.getAttribute("aria-label"), bubbles: true }));
+    };
+    const release = (key: HTMLElement) => {
+      key.removeAttribute("data-down");
+      // Como con pedal: dejamos que la nota se apague sola.
+    };
+
+    let held: HTMLElement | null = null;
+
+    board.addEventListener("pointerdown", (e) => {
+      const key = (e.target as Element).closest<HTMLElement>("[data-midi]");
+      if (!key) return;
+      e.preventDefault();
+      (e.target as Element).releasePointerCapture?.(e.pointerId);
+      held = key;
+      press(key);
+    });
+
+    board.addEventListener("pointerover", (e) => {
+      if (!held || e.buttons === 0) return;
+      const key = (e.target as Element).closest<HTMLElement>("[data-midi]");
+      if (!key || key === held) return;
+      release(held);
+      held = key;
+      press(key, 0.65);
+    });
+
+    const end = () => {
+      if (held) release(held);
+      held = null;
+    };
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
+
+    board.addEventListener("keydown", (e) => {
+      const key = (e.target as Element).closest<HTMLElement>("[data-midi]");
+      if (!key || (e.key !== "Enter" && e.key !== " ") || e.repeat) return;
+      e.preventDefault();
+      press(key);
+    });
+    board.addEventListener("keyup", (e) => {
+      const key = (e.target as Element).closest<HTMLElement>("[data-midi]");
+      if (key) release(key);
+    });
+
+    // Reproductor de la melodía
+    const player = document.querySelector<HTMLButtonElement>(`[data-play-melody="${board.id}"]`);
+    let timers: number[] = [];
+    const stopMelody = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+      board.querySelectorAll("[data-down]").forEach((k) => k.removeAttribute("data-down"));
+      player?.setAttribute("aria-pressed", "false");
+    };
+
+    player?.addEventListener("click", () => {
+      if (player.getAttribute("aria-pressed") === "true") return stopMelody();
+      player.setAttribute("aria-pressed", "true");
+      const beat = 300;
+      let at = 0;
+      for (const [midi, len] of MELODY) {
+        if (midi === 0) {
+          at += beat * len;
+          continue;
+        }
+        timers.push(
+          window.setTimeout(() => {
+            const key = keyFor(midi);
+            if (!key) return;
+            press(key, 0.7);
+            timers.push(window.setTimeout(() => release(key), beat * len * 0.85));
+          }, at),
+        );
+        at += beat * len;
+      }
+      timers.push(window.setTimeout(stopMelody, at + 400));
+    });
+  }
+</script>

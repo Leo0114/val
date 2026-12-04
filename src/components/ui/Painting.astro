@@ -1,0 +1,36 @@
+---
+/** Un cuadro colgado: marco tallado + placa de museo. */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import CarvedFrame from "@/components/ui/CarvedFrame.astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  artist: string;
+  title: string;
+  year: string;
+  class?: string;
+  imgClass?: string;
+  sizes?: string;
+}
+
+const { src, alt, artist, title, year, class: className = "", imgClass = "", sizes = "(min-width: 1024px) 28rem, 90vw" } =
+  Astro.props;
+---
+
+<figure class:list={["flex flex-col items-center", className]}>
+  <CarvedFrame class="w-full">
+    <Image
+      src={src}
+      alt={alt}
+      sizes={sizes}
+      widths={[320, 480, 720, 960].filter((w) => w <= src.width)}
+      class:list={["block h-auto w-full", imgClass]}
+    />
+  </CarvedFrame>
+  <figcaption class="museum-plate mt-5 text-center leading-tight">
+    <span class="block font-display text-sm italic">{title}</span>
+    <span class="smallcaps block text-xs">{artist} · {year}</span>
+  </figcaption>
+</figure>

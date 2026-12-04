@@ -1,4 +1,7 @@
 ---
+import { Image } from "astro:assets";
+import flute from "@/assets/clasicismo.webp";
+import Painting from "@/components/ui/Painting.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { activitiesBy, getProfile } from "@/data/profile";
 import type { Lang } from "@/i18n/ui";
@@ -12,16 +15,37 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const profile = getProfile(lang);
 const stages = activitiesBy(profile, "stage");
+const art = t.paintings.menzel;
 
 // Cartel de ciudades: el primer término de cada ubicación, sin repetir.
 const cities = [...new Set(stages.map((s) => s.location?.split(",")[0]?.trim()).filter(Boolean))] as string[];
 ---
 
-<section id="escenarios" aria-labelledby="escenarios-titulo" class="stage-night overflow-hidden">
+<section id="escenarios" aria-labelledby="escenarios-titulo" class="salon relative isolate overflow-hidden">
+  <!-- La luz del candelabro de Menzel, desenfocada sobre la sala -->
+  <Image
+    src={flute}
+    alt=""
+    width={405}
+    class="painted-veil -z-10 h-[70%]! object-[50%_20%] opacity-25 blur-[6px] [mask-image:linear-gradient(to_bottom,black_0%,transparent_100%)]"
+  />
+  <div class="marble-floor -z-10" aria-hidden="true"></div>
+
   <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
-    <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
-      <SectionHeading lang={lang} section="escenarios" class="lg:col-span-6" />
-      <p class="max-w-[52ch] text-2xl leading-snug text-mist italic lg:col-span-6">{t.stages.intro}</p>
+    <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-7">
+        <SectionHeading lang={lang} section="escenarios" />
+        <p class="mt-10 max-w-[48ch] text-2xl leading-snug text-mist italic">{t.stages.intro}</p>
+      </div>
+      <Painting
+        src={flute}
+        alt={art.alt}
+        artist={art.artist}
+        title={art.title}
+        year={art.year}
+        sizes="(min-width: 1024px) 26rem, 90vw"
+        class="lg:col-span-5 lg:-rotate-[1deg]"
+      />
     </div>
 
     <p
@@ -31,15 +55,15 @@ const cities = [...new Set(stages.map((s) => s.location?.split(",")[0]?.trim()).
       {
         cities.map((city, index) => (
           <>
-            {index > 0 && <span class="text-gilt/70 italic">{" · "}</span>}
-            <span class:list={["inline-block", index % 2 === 1 && "text-gilt italic"]}>{city}</span>
+            {index > 0 && <span class="text-candle/60 italic">{" · "}</span>}
+            <span class:list={["inline-block", index % 2 === 1 && "text-candle italic"]}>{city}</span>
           </>
         ))
       }
     </p>
 
     <h3 class="sr-only">{t.stages.list}</h3>
-    <ol class="mt-16 border-t border-gilt/30">
+    <ol class="mt-16 border-t border-gilt/30 bg-umber/55">
       {
         stages.map((item) => (
           <li class="grid gap-x-8 gap-y-1 border-b border-gilt/30 py-5 md:grid-cols-[5rem_1fr_16rem] md:items-baseline">

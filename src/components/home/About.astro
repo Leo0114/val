@@ -1,4 +1,8 @@
 ---
+import camargo from "@/assets/romanticismo2.jpg";
+import CarvedFrame from "@/components/ui/CarvedFrame.astro";
+import Flourish from "@/components/ui/Flourish.astro";
+import Painting from "@/components/ui/Painting.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { getProfile } from "@/data/profile";
 import type { Lang } from "@/i18n/ui";
@@ -12,62 +16,83 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const profile = getProfile(lang);
 const [lead, ...rest] = t.about.paragraphs;
+const art = t.paintings.lancret;
+
+// Emblemas de cada oficio, trazados a pluma: piano de cola, metrónomo, pluma.
+const emblems = [
+  "M6 34 V16 C6 9, 12 6, 20 6 H26 C34 6, 38 12, 40 18 L42 26 C43 30, 40 34, 36 34 Z M6 28 H36 M10 34 V42 M34 34 V42 M22 6 L16 24",
+  "M14 42 L20 6 H28 L34 42 Z M17 30 H31 M24 32 L33 10 M30 16 h5 M14 42 H34",
+  "M40 6 C26 8, 14 18, 10 36 L8 42 M40 6 C38 18, 30 28, 16 32 M40 6 L22 26 M8 42 L14 40",
+];
 ---
 
-<section id="semblanza" aria-labelledby="semblanza-titulo" class="bg-nocturne-raised">
+<section id="semblanza" aria-labelledby="semblanza-titulo" class="fete relative overflow-hidden">
   <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
     <SectionHeading lang={lang} section="semblanza" />
 
-    <div class="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-12">
-      <div class="max-w-[65ch] text-xl leading-relaxed text-vellum/90 lg:col-span-7">
-        <p
-          class="first-letter:float-left first-letter:mt-1 first-letter:mr-3 first-letter:font-display first-letter:text-[4.5rem] first-letter:leading-[0.8] first-letter:text-gilt"
-        >
-          {lead}
-        </p>
-        {rest.map((paragraph) => <p class="mt-6">{paragraph}</p>)}
-      </div>
+    <div class="mt-14 grid gap-16 lg:grid-cols-12 lg:gap-14">
+      <div class="lg:col-span-7">
+        <div class="max-w-[62ch] text-xl leading-relaxed text-vellum/90">
+          <p
+            class="first-letter:float-left first-letter:mt-1 first-letter:mr-3 first-letter:font-display first-letter:text-[5rem] first-letter:leading-[0.8] first-letter:text-candle"
+          >
+            {lead}
+          </p>
+          {rest.map((paragraph) => <p class="mt-6">{paragraph}</p>)}
+        </div>
 
-      <aside class="gilt-frame self-start p-8 sm:p-10 lg:col-span-5">
-        <dl class="grid gap-6">
-          {
-            t.about.facts.map((fact) => (
-              <div>
-                <dt class="smallcaps text-sm text-gilt">{fact.label}</dt>
-                <dd class="mt-1 font-display text-2xl text-vellum">{fact.value}</dd>
-              </div>
-            ))
-          }
-          <div>
-            <dt class="smallcaps text-sm text-gilt">{t.about.languagesLabel}</dt>
+        <CarvedFrame class="mt-14 max-w-xl" innerClass="bg-umber/85 p-7 sm:p-9">
+          <dl class="grid gap-6 sm:grid-cols-2">
             {
-              profile.languages.map((l) => (
-                <dd class="mt-1 flex flex-wrap items-baseline gap-x-3">
-                  <span class="font-display text-2xl text-vellum">{l.language}</span>
-                  <span class="text-mist italic">
-                    {l.level}
-                    {l.detail && ` · ${l.detail}`}
-                  </span>
-                </dd>
+              t.about.facts.map((fact) => (
+                <div>
+                  <dt class="smallcaps text-sm text-gilt">{fact.label}</dt>
+                  <dd class="mt-1 font-display text-2xl text-vellum">{fact.value}</dd>
+                </div>
               ))
             }
-          </div>
-        </dl>
-      </aside>
+            <div class="sm:col-span-2">
+              <dt class="smallcaps text-sm text-gilt">{t.about.languagesLabel}</dt>
+              {
+                profile.languages.map((l) => (
+                  <dd class="mt-1 flex flex-wrap items-baseline gap-x-3">
+                    <span class="font-display text-2xl text-vellum">{l.language}</span>
+                    <span class="text-mist italic">
+                      {l.level}
+                      {l.detail && ` · ${l.detail}`}
+                    </span>
+                  </dd>
+                ))
+              }
+            </div>
+          </dl>
+        </CarvedFrame>
+      </div>
+
+      <Painting
+        src={camargo}
+        alt={art.alt}
+        artist={art.artist}
+        title={art.title}
+        year={art.year}
+        class="self-start lg:col-span-5 lg:mt-4 lg:rotate-[1.2deg]"
+        imgClass="[filter:saturate(1.05)_contrast(1.04)]"
+      />
     </div>
 
-    <ul class="mt-20 grid border-y border-gilt/30 md:grid-cols-3">
+    <Flourish class="mx-auto mt-24 h-8 w-72 text-gilt/80" />
+
+    <ul class="mt-12 grid gap-12 md:grid-cols-3 md:gap-10">
       {
         t.about.voices.map((voice, index) => (
-          <li
-            class:list={[
-              "px-1 py-10 md:px-8",
-              index > 0 && "border-t border-gilt/30 md:border-t-0 md:border-l",
-              index === 0 && "md:pl-0",
-            ]}
-          >
-            <h3 class="font-display text-3xl text-gilt italic">{voice.title}</h3>
-            <p class="mt-4 text-lg leading-relaxed text-mist">{voice.text}</p>
+          <li class="text-center">
+            <span class="mx-auto flex h-24 w-24 items-center justify-center rounded-full border border-gilt/60 bg-umber/50 text-candle shadow-[0_18px_40px_-20px_rgb(0_0_0/0.9)] outline outline-1 outline-offset-4 outline-gilt/30">
+              <svg viewBox="0 0 48 48" class="h-11 w-11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d={emblems[index]} />
+              </svg>
+            </span>
+            <h3 class="mt-6 font-display text-3xl text-gilt-bright italic">{voice.title}</h3>
+            <p class="mx-auto mt-3 max-w-[34ch] text-lg leading-relaxed text-mist">{voice.text}</p>
           </li>
         ))
       }

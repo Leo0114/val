@@ -1,0 +1,65 @@
+---
+import Keyboard from "@/components/ui/Keyboard.astro";
+import type { Lang } from "@/i18n/ui";
+import { useTranslations } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section aria-labelledby="recital-titulo" class="lacquer relative overflow-hidden">
+  <div class="mx-auto max-w-6xl px-5 pt-16 pb-20 sm:px-8 md:pt-20 md:pb-24">
+    <div class="grid gap-6 md:grid-cols-[1fr_auto] md:items-end md:gap-12">
+      <div>
+        <h2 id="recital-titulo" class="font-script text-6xl leading-none font-normal text-gilt-bright sm:text-7xl">
+          {t.recital.title}
+        </h2>
+        <p class="mt-4 max-w-[52ch] text-lg leading-relaxed text-mist italic">{t.recital.text}</p>
+      </div>
+      <button type="button" class="btn btn-outline group self-start md:self-end" aria-pressed="false" data-play-melody="teclado">
+        <svg class="h-4 w-4 group-aria-pressed:hidden" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M4 2.5v11l9-5.5z" fill="currentColor"></path>
+        </svg>
+        <svg class="hidden h-4 w-4 group-aria-pressed:block" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"></path>
+        </svg>
+        {t.recital.play}
+      </button>
+    </div>
+
+    <!-- El instrumento: tapa lacada, atril con su nombre, teclado -->
+    <div class="piano-case mt-10">
+      <div class="fallboard">
+        <span aria-hidden="true" class="fallboard-note font-script text-3xl text-gilt-bright sm:text-4xl" data-note-display></span>
+        <p aria-hidden="true" class="text-center leading-none">
+          <span class="block font-script text-3xl text-gilt sm:text-4xl">Valeria Ayala</span>
+          {/* Pendiente de decidir qué texto va bajo el nombre en el atril:
+          <span class="smallcaps mt-1 block text-[0.65rem] text-gilt-dim">Colima · Oviedo</span> */}
+        </p>
+      </div>
+      <Keyboard
+        id="teclado"
+        noteNames={t.recital.noteNames}
+        sharp={t.recital.sharp}
+        groupLabel={t.recital.groupLabel}
+      />
+      <div class="h-3 bg-[linear-gradient(180deg,#1a110a,#070403)]" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const display = document.querySelector<HTMLElement>("[data-note-display]");
+  let fade = 0;
+  document.addEventListener("note", (e) => {
+    if (!display) return;
+    display.textContent = String((e as CustomEvent).detail ?? "");
+    display.dataset.on = "";
+    clearTimeout(fade);
+    fade = window.setTimeout(() => delete display.dataset.on, 900);
+  });
+</script>
