@@ -1,0 +1,194 @@
+{
+  "personal_info": {
+    "full_name": "Audrey Valeria Ayala Huertas",
+    "title": "Licenciada en Música",
+    "nationality": "Mexicana",
+    "current_location": "Oviedo, España"
+  },
+  "contact": {
+    "email": "valeriayala@live.com.mx"
+  },
+  "education": [
+    {
+      "degree": "Máster Universitario en Patrimonio Musical",
+      "institution": "Universidad de Oviedo",
+      "location": "Oviedo, España",
+      "period": "2026-2027",
+      "status": "En curso (Admitida en lista definitiva)"
+    },
+    {
+      "degree": "Licenciatura en Música",
+      "institution": "Instituto Universitario de Bellas Artes de la Universidad de Colima",
+      "location": "Colima, México",
+      "year": 2024,
+      "graduation_date": "Febrero de 2024",
+      "honors": "Mención honorífica",
+      "thesis": "Descriptivismo en las piezas líricas para piano de Edvard Grieg (1843-1907)"
+    },
+    {
+      "degree": "Bachillerato técnico en Artes con especialidad en Música",
+      "institution": "Instituto Universitario de Bellas Artes de la Universidad de Colima",
+      "location": "Colima, México",
+      "year": 2018
+    }
+  ],
+  "work_experience": [
+    {
+      "role": "Maestra de piano",
+      "institution": "Centro Educación Musical Scarlatti",
+      "period": "2022 - presente",
+      "reference": {
+        "name": "Belinda Rizo",
+        "position": "Directora"
+      }
+    },
+    {
+      "role": "Maestra de piano",
+      "institution": "Petrof Academy Mx.",
+      "period": "2022 - 2025",
+      "reference": {
+        "name": "Vlada Zatine (Vassilieva)",
+        "position": "Directora"
+      }
+    }
+  ],
+  "academic_and_musical_activities": [
+    {
+      "type": "Ponencia",
+      "description": "Seminario de investigación dentro de la Cátedra Jesús C. Romero impartida por el Dr. Rubén López-Cano",
+      "location": "CDMX, México",
+      "year": 2025
+    },
+    {
+      "type": "Curso",
+      "description": "Gestión del patrimonio y las artes, autorizado por la Universidad Bocconi",
+      "modality": "En línea",
+      "year": 2025
+    },
+    {
+      "type": "Publicación",
+      "description": "Artículo 'Retórica e Imagen' en revista universitaria Perspectivas. Estudios sobre cultura, artes y fenómenos sociales",
+      "year": 2025
+    },
+    {
+      "type": "Curso",
+      "description": "Introducción a la ópera alemana, autorizado por Dartmouth College",
+      "modality": "En línea",
+      "year": 2025
+    },
+    {
+      "type": "Conversatorio",
+      "description": "Participación en el conversatorio 'Historias que inspiran' en la Universidad de Colima",
+      "location": "Colima, México",
+      "year": 2024
+    },
+    {
+      "type": "Entrevista / Divulgación",
+      "description": "Charlas y entrevistas sobre su tesis de licenciatura en medios como Universo 94.9 y el programa 'La última palabra'",
+      "year": 2024
+    },
+    {
+      "type": "Ponencia",
+      "description": "II Simposio Nacional de estudiantes investigadores en artes de la Universidad Autónoma de Querétaro",
+      "location": "Querétaro, México",
+      "year": 2023
+    },
+    {
+      "type": "Ponencia",
+      "description": "X Coloquio nacional, VII internacional de Educación musical a nivel superior (CIEMNS 2023) de la Universidad Autónoma de Aguascalientes. Tema: 'Organización cognitiva y aprendizaje del material musical'",
+      "location": "Aguascalientes, México",
+      "year": 2023
+    },
+    {
+      "type": "Conferencia",
+      "description": "Participación en la conferencia pedagógica 'Enseñanza adaptada al objetivo personal' impartida por Randall Faber",
+      "location": "Jalisco, México",
+      "year": 2023
+    },
+    {
+      "type": "Taller",
+      "description": "Impartición de Taller de apreciación musical en Petrof Academy",
+      "location": "Colima, México",
+      "year": 2022
+    },
+    {
+      "type": "Ejecutante",
+      "description": "Concierto con Causa a beneficio de los pacientes de Oncopediatría del Instituto Estatal de Cancerología",
+      "location": "Colima, México",
+      "year": 2022
+    },
+    {
+      "type": "Intervención musical",
+      "description": "Primer recital de fin de cursos del Centro de Iniciación musical Scarlatti",
+      "location": "Colima, México",
+      "year": 2022
+    },
+    {
+      "type": "Staff",
+      "description": "II Concurso y Festival de música de Colima",
+      "location": "Colima, México",
+      "year": 2021
+    },
+    {
+      "type": "Seminario",
+      "description": "Seminario de pedagogía pianística impartido por la Dra. Desireé González-Miller",
+      "modality": "En línea",
+      "location": "Utah, Estados Unidos",
+      "year": 2020
+    },
+    {
+      "type": "Curso",
+      "description": "Introducción a la globalización, educación no formal y beneficios de las competencias desarrolladas mediante la movilidad internacional PROTON",
+      "location": "México",
+      "year": 2020
+    },
+    {
+      "type": "Participación",
+      "description": "Academia Internacional de Música y Festival de Cremona",
+      "location": "Cremona, Italia",
+      "year": 2019
+    },
+    {
+      "type": "Ejecutante",
+      "description": "Semper Music International Festival",
+      "location": "Schlern, Italia",
+      "year": 2017
+    },
+    {
+      "type": "Ejecutante",
+      "description": "Academia Internacional de Música de Colima",
+      "location": "Colima, México",
+      "year": 2017
+    },
+    {
+      "type": "Ejecutante",
+      "description": "Academia y Festival de música de Tequila",
+      "location": "Tequila, Jalisco, México",
+      "year": 2016
+    },
+    {
+      "type": "Ejecutante",
+      "description": "Academia y Festival Internacional de música de Tequila",
+      "location": "Tequila, Jalisco, México",
+      "year": 2015
+    },
+    {
+      "type": "Ejecutante",
+      "description": "X Academia Internacional de Música de Colima",
+      "location": "Colima, México",
+      "year": 2014
+    }
+  ],
+  "languages": [
+    {
+      "language": "Español",
+      "level": "Lengua materna (nativo)"
+    },
+    {
+      "language": "Inglés",
+      "level": "C1",
+      "oral_level": "Medio",
+      "written_level": "Avanzado"
+    }
+  ]
+}

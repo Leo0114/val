@@ -1,0 +1,77 @@
+---
+import { Image } from "astro:assets";
+import portrait from "@/assets/val.jpg";
+import Staff from "@/components/ui/Staff.astro";
+import { getProfile } from "@/data/profile";
+import type { Lang } from "@/i18n/ui";
+import { useTranslations } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const profile = getProfile(lang);
+// "Audrey Valeria Ayala Huertas" → "Valeria" + "Ayala Huertas"
+const givenName = profile.shortName.split(" ")[0];
+const surnames = profile.fullName.split(" ").slice(-2).join(" ");
+---
+
+<section aria-labelledby="hero-title" class="stage-night relative isolate overflow-hidden">
+  <div
+    class="mx-auto grid max-w-7xl gap-12 px-5 pt-10 pb-20 sm:px-8 md:pt-16 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pt-20 lg:pb-28"
+  >
+    <div class="order-2 lg:order-1 lg:col-span-7">
+      <h1 id="hero-title" class="font-normal">
+        <span class="sr-only">{profile.fullName} — </span>
+        <span
+          aria-hidden="true"
+          class="block font-script text-[clamp(4.75rem,19vw,10.5rem)] leading-[0.85] text-gilt [text-shadow:0_4px_30px_rgb(201_162_78/0.25)]"
+        >
+          {givenName}
+        </span>
+        <span
+          aria-hidden="true"
+          class="mt-3 block pl-[0.1em] font-display text-[clamp(1.6rem,6.2vw,3.6rem)] leading-none font-medium tracking-[0.16em] text-vellum uppercase"
+        >
+          {surnames}
+        </span>
+      </h1>
+
+      <p class="smallcaps mt-6 text-lg text-gilt-bright sm:text-xl">{t.hero.roles}</p>
+
+      <p class="mt-6 max-w-[38rem] text-xl leading-relaxed text-mist sm:text-[1.35rem]">{t.hero.lede}</p>
+
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+        <a href="#contacto" class="btn btn-gilt">{t.hero.ctaPrimary}</a>
+        <a href="#investigacion" class="btn btn-outline">{t.hero.ctaSecondary}</a>
+      </div>
+    </div>
+
+    <figure class="order-1 mx-auto flex flex-col items-center lg:order-2 lg:col-span-5">
+      <div
+        class="rounded-[50%] border border-gilt p-2.5 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.9)] sm:p-3"
+      >
+        <div class="rounded-[50%] border border-gilt/60 p-1.5">
+          <Image
+            src={portrait}
+            alt={t.hero.portraitAlt}
+            widths={[320, 480, 640]}
+            sizes="(min-width: 1024px) 22rem, 64vw"
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-[3/4] w-[min(64vw,22rem)] rounded-[50%] object-cover object-[46%_22%] [filter:sepia(0.22)_saturate(0.85)_contrast(1.06)]"
+          />
+        </div>
+      </div>
+      <figcaption class="mt-5 flex items-center gap-3 text-mist">
+        <span class="h-px w-8 bg-gilt/60" aria-hidden="true"></span>
+        <span class="smallcaps text-base">{t.hero.plate}</span>
+        <span class="h-px w-8 bg-gilt/60" aria-hidden="true"></span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <Staff animate="load" class="h-10 px-5 text-gilt/45 sm:h-12 sm:px-8" />
+</section>

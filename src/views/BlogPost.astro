@@ -1,0 +1,147 @@
+---
+import { getEntry, render, type CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import { getTranslation, postSlug } from "@/lib/blog";
+import type { Lang } from "@/i18n/ui";
+import { formatDate, localizePath, readingMinutes, useTranslations } from "@/i18n/utils";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const lang: Lang = post.data.lang;
+const t = useTranslations(lang);
+const { Content } = await render(post);
+const author = await getEntry(post.data.author);
+const minutes = readingMinutes(post.body);
+
+const otherLang: Lang = lang === "es" ? "en" : "es";
+const translation = await getTranslation(post, otherLang);
+const alternates = {
+  [lang]: localizePath(`/blog/${postSlug(post)}/`, lang),
+  [otherLang]: translation
+    ? localizePath(`/blog/${postSlug(translation)}/`, otherLang)
+    : localizePath("/blog/", otherLang),
+} as Record<Lang, string>;
+---
+
+<Layout
+  lang={lang}
+  title={`${post.data.title} — Valeria Ayala`}
+  description={post.data.description}
+  alternates={alternates}
+  type="article"
+  article={{
+    publishedTime: post.data.pubDate.toISOString(),
+    modifiedTime: post.data.updatedDate?.toISOString(),
+    tags: post.data.tags,
+    authors: author ? [author.data.name] : undefined,
+  }}
+>
+  <article>
+    <header class="stage-night">
+      <div class="mx-auto max-w-3xl px-5 pt-14 pb-16 sm:px-8 md:pt-20">
+        <a href={localizePath("/blog/", lang)} class="ink-link font-display text-gilt-bright">← {t.blog.back}</a>
+        <p class="smallcaps mt-10 text-gilt">{t.blog.categories[post.data.category]}</p>
+        <h1 class="mt-3 text-4xl leading-[1.1] font-medium tracking-[-0.02em] text-vellum sm:text-5xl md:text-6xl">
+          {post.data.title}
+        </h1>
+        <p class="mt-6 text-2xl leading-snug text-mist italic">{post.data.description}</p>
+        <dl class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-mist">
+          {
+            author && (
+              <div class="flex items-center gap-3">
+                {author.data.avatar && (
+                  <Image
+                    src={author.data.avatar}
+                    alt=""
+                    width={96}
+                    height={96}
+                    class="h-12 w-12 rounded-full border border-gilt object-cover object-[46%_22%]"
+                  />
+                )}
+                <dt class="sr-only">{t.blog.by}</dt>
+                <dd class="font-display text-lg text-vellum">{author.data.name}</dd>
+              </div>
+            )
+          }
+          <div class="flex items-center gap-2">
+            <dt class="smallcaps text-gilt">{t.blog.published}</dt>
+            <dd><time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang)}</time></dd>
+          </div>
+          {
+            post.data.updatedDate && (
+              <div class="flex items-center gap-2">
+                <dt class="smallcaps text-gilt">{t.blog.updated}</dt>
+                <dd>
+                  <time datetime={post.data.updatedDate.toISOString()}>{formatDate(post.data.updatedDate, lang)}</time>
+                </dd>
+              </div>
+            )
+          }
+        </dl>
+        <p class="mt-3 text-mist italic">{minutes} {t.blog.minutes}</p>
+      </div>
+    </header>
+
+    <div class="on-vellum">
+      <div class="mx-auto max-w-3xl px-5 py-16 sm:px-8 md:py-20">
+        {
+          post.data.cover && (
+            <Image
+              src={post.data.cover.src}
+              alt={post.data.cover.alt}
+              widths={[640, 960, 1280]}
+              sizes="(min-width: 48rem) 48rem, 100vw"
+              class="mb-12 w-full"
+            />
+          )
+        }
+        <div class="prose prose-lg prose-post max-w-none">
+          <Content />
+        </div>
+
+        {
+          post.data.citation && (
+            <aside class="mt-16 border-t border-ink/20 pt-6">
+              <p class="text-base text-ink-soft">{post.data.citation}</p>
+            </aside>
+          )
+        }
+
+        {
+          post.data.tags.length > 0 && (
+            <ul class="mt-8 flex flex-wrap gap-2">
+              {post.data.tags.map((tag) => (
+                <li class="smallcaps border border-ink/25 px-3 py-1 text-sm text-ink-soft">{tag}</li>
+              ))}
+            </ul>
+          )
+        }
+
+        {
+          author && (
+            <footer class="mt-16 flex items-center gap-5 border-t border-ink/20 pt-8">
+              {author.data.avatar && (
+                <Image
+                  src={author.data.avatar}
+                  alt=""
+                  width={160}
+                  height={160}
+                  class="h-20 w-20 shrink-0 rounded-full border border-claret object-cover object-[46%_22%]"
+                />
+              )}
+              <div>
+                <p class="font-display text-xl text-ink">{author.data.fullName ?? author.data.name}</p>
+                <p class="text-ink-soft italic">{author.data.role[lang]}</p>
+                {author.data.bio && <p class="mt-2 text-base text-ink-soft">{author.data.bio[lang]}</p>}
+              </div>
+            </footer>
+          )
+        }
+      </div>
+    </div>
+  </article>
+</Layout>

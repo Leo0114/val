@@ -1,0 +1,57 @@
+---
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { activitiesBy, getProfile } from "@/data/profile";
+import type { Lang } from "@/i18n/ui";
+import { useTranslations } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const profile = getProfile(lang);
+const stages = activitiesBy(profile, "stage");
+
+// Cartel de ciudades: el primer término de cada ubicación, sin repetir.
+const cities = [...new Set(stages.map((s) => s.location?.split(",")[0]?.trim()).filter(Boolean))] as string[];
+---
+
+<section id="escenarios" aria-labelledby="escenarios-titulo" class="stage-night overflow-hidden">
+  <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+      <SectionHeading lang={lang} section="escenarios" class="lg:col-span-6" />
+      <p class="max-w-[52ch] text-2xl leading-snug text-mist italic lg:col-span-6">{t.stages.intro}</p>
+    </div>
+
+    <p
+      aria-hidden="true"
+      class="mt-16 font-display text-[clamp(2.25rem,8vw,6rem)] leading-[1.05] tracking-[-0.02em] text-vellum"
+    >
+      {
+        cities.map((city, index) => (
+          <>
+            {index > 0 && <span class="text-gilt/70 italic">{" · "}</span>}
+            <span class:list={["inline-block", index % 2 === 1 && "text-gilt italic"]}>{city}</span>
+          </>
+        ))
+      }
+    </p>
+
+    <h3 class="sr-only">{t.stages.list}</h3>
+    <ol class="mt-16 border-t border-gilt/30">
+      {
+        stages.map((item) => (
+          <li class="grid gap-x-8 gap-y-1 border-b border-gilt/30 py-5 md:grid-cols-[5rem_1fr_16rem] md:items-baseline">
+            <span class="font-display text-2xl text-gilt italic">{item.year}</span>
+            <p class="text-lg text-vellum">
+              {item.description}
+              <span class="smallcaps ml-2 text-sm text-gilt-bright">{item.type}</span>
+            </p>
+            {item.location && <span class="smallcaps text-mist md:text-right">{item.location}</span>}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

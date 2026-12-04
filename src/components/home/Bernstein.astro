@@ -1,0 +1,34 @@
+---
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import Staff from "@/components/ui/Staff.astro";
+import type { Lang } from "@/i18n/ui";
+import { quote, useTranslations } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="bernstein" aria-labelledby="bernstein-titulo" class="velvet relative overflow-hidden">
+  <div class="mx-auto max-w-5xl px-5 py-24 text-center sm:px-8 md:py-36">
+    <SectionHeading lang={lang} section="bernstein" align="center" />
+
+    <Staff class="mx-auto mt-14 h-8 max-w-md text-gilt/50" barline="single" />
+
+    <figure class="mt-14">
+      <blockquote lang={lang}>
+        <p class="mx-auto max-w-[28ch] font-display text-[clamp(1.9rem,5vw,3.5rem)] leading-[1.15] text-vellum italic">
+          {quote(t.bernstein.quote, lang)}
+        </p>
+      </blockquote>
+      <figcaption class="smallcaps mt-8 text-lg text-gilt-bright">— {t.bernstein.cite}</figcaption>
+    </figure>
+
+    <div class="mx-auto mt-16 max-w-[60ch] text-xl leading-relaxed text-mist">
+      {t.bernstein.paragraphs.map((p, i) => <p class:list={[i > 0 && "mt-5 text-vellum italic"]}>{p}</p>)}
+    </div>
+  </div>
+</section>

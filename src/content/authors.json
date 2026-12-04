@@ -1,0 +1,17 @@
+[
+  {
+    "id": "valeria-ayala",
+    "name": "Valeria Ayala",
+    "fullName": "Audrey Valeria Ayala Huertas",
+    "avatar": "../assets/val.jpg",
+    "role": {
+      "es": "Pianista, pedagoga e investigadora musical",
+      "en": "Pianist, piano teacher and music researcher"
+    },
+    "bio": {
+      "es": "Licenciada en Música con mención honorífica por la Universidad de Colima. Estudiante del Máster Universitario en Patrimonio Musical de la Universidad de Oviedo.",
+      "en": "Bachelor of Music with honorable mention from the University of Colima. Student of the Master’s Degree in Musical Heritage at the University of Oviedo."
+    },
+    "email": "valeriayala@live.com.mx"
+  }
+]

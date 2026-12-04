@@ -1,0 +1,84 @@
+---
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { activitiesBy, getProfile } from "@/data/profile";
+import type { Lang } from "@/i18n/ui";
+import { quote, useTranslations } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const profile = getProfile(lang);
+const courses = activitiesBy(profile, "course");
+---
+
+<section id="formacion" aria-labelledby="formacion-titulo" class="on-vellum">
+  <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-32">
+    <SectionHeading lang={lang} section="formacion" tone="light" />
+
+    <ol class="mt-16 border-t border-ink/20">
+      {
+        profile.education.map((item) => (
+          <li class="grid gap-x-10 gap-y-3 border-b border-ink/20 py-10 md:grid-cols-[11rem_1fr]">
+            <p class="font-display text-3xl text-claret italic md:text-4xl">{item.when}</p>
+            <div>
+              <h3 class="font-display text-2xl leading-snug font-medium text-ink sm:text-3xl">{item.degree}</h3>
+              <p class="mt-2 text-lg text-ink-soft">
+                {item.institution}
+                <span aria-hidden="true"> · </span>
+                <span class="smallcaps">{item.location}</span>
+              </p>
+              {(item.honors || item.thesis || item.status) && (
+                <dl class="mt-5 grid gap-3 text-lg">
+                  {item.honors && (
+                    <div class="flex flex-wrap gap-x-3">
+                      <dt class="smallcaps text-claret">{t.education.honors}</dt>
+                      <dd class="text-ink">{item.honors}</dd>
+                    </div>
+                  )}
+                  {item.thesis && (
+                    <div class="flex flex-wrap gap-x-3">
+                      <dt class="smallcaps text-claret">{t.education.thesis}</dt>
+                      <dd class="text-ink italic">{quote(item.thesis, lang)}</dd>
+                    </div>
+                  )}
+                  {item.status && (
+                    <div class="flex flex-wrap gap-x-3">
+                      <dt class="smallcaps text-claret">{t.education.status}</dt>
+                      <dd class="text-ink">{item.status}</dd>
+                    </div>
+                  )}
+                </dl>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    {
+      courses.length > 0 && (
+        <div class="mt-16">
+          <h3 class="smallcaps text-lg text-claret">{t.education.complementary}</h3>
+          <ul class="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-2">
+            {courses.map((course) => (
+              <li class="flex gap-5">
+                <span class="font-display text-xl text-claret italic">{course.year}</span>
+                <p class="text-lg text-ink">
+                  {course.description}
+                  {(course.modality || course.location) && (
+                    <span class="block text-base text-ink-soft italic">
+                      {[course.modality, course.location].filter(Boolean).join(" · ")}
+                    </span>
+                  )}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>

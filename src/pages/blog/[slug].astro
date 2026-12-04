@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths } from "astro";
+import BlogPost from "@/views/BlogPost.astro";
+import { getPosts, postSlug } from "@/lib/blog";
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts("es");
+  return posts.map((post) => ({ params: { slug: postSlug(post) }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+---
+
+<BlogPost post={post} />

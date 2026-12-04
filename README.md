@@ -1,46 +1,40 @@
-# Astro Starter Kit: Basics
+# Valeria Ayala — Portafolio
 
-```sh
-npm create astro@latest -- --template basics
+Astro 7 + Tailwind CSS 4 + React (solo para el formulario). Español por defecto (`/`), inglés en `/en`.
+
+## Comandos
+
+| Comando           | Acción                                  |
+| ----------------- | --------------------------------------- |
+| `npm run dev`     | Servidor local en `localhost:4321`      |
+| `npm run build`   | Build de producción en `./dist/`        |
+| `npx astro check` | Comprobación de tipos                   |
+
+## Estructura
+
+- `src/constants/{es,en}.json` — CV completo (contiene datos privados). **Solo** se lee desde `src/data/profile.ts`, que expone la parte pública.
+- `src/i18n/ui.ts` — textos de la interfaz en ES/EN.
+- `src/components/home/*` — secciones del inicio (un "programa de concierto").
+- `src/content.config.ts` — colecciones `authors` y `blog` (esquemas zod).
+- `src/content/blog/<es|en>/<slug>.md` — entradas del cuaderno. Las traducciones comparten `translationKey`.
+- `src/pages/api/contact.ts` — único endpoint en servidor (Netlify Function) para el formulario.
+
+## Nueva entrada del cuaderno
+
+```md
+---
+title: "Título"
+description: "Resumen breve (máx. 200 caracteres)"
+lang: es
+translationKey: mi-entrada      # opcional: enlaza con su versión en inglés
+category: research              # article | research
+author: valeria-ayala           # id en src/content/authors.json
+pubDate: 2027-01-15
+tags: ["Grieg", "piano"]
+draft: false
+---
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Variables de entorno
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Copia `.env.example` a `.env` y completa `RESEND_API_KEY`, `CONTACT_TO_EMAIL` y `CONTACT_FROM_EMAIL` (remitente verificado en Resend). Sin ellas el formulario responde 503 y la página muestra el error con el correo directo.

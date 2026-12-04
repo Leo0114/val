@@ -1,0 +1,40 @@
+---
+import Staff from "@/components/ui/Staff.astro";
+import { getProfile } from "@/data/profile";
+import type { Lang } from "@/i18n/ui";
+import { localizePath, useTranslations } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const profile = getProfile(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-nocturne text-mist">
+  <div class="mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-8">
+    <div class="flex items-end gap-4 text-gilt/70">
+      <Staff class="h-8 flex-1" barline="final" />
+      <span class="font-script text-4xl leading-none text-gilt">{t.footer.fine}</span>
+    </div>
+
+    <div class="mt-12 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+      <div>
+        <p class="font-display text-2xl text-vellum">{profile.fullName}</p>
+        <p class="mt-1 italic">{t.footer.tagline}</p>
+      </div>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2 font-display text-[0.95rem]">
+        <li><a class="hover:text-gilt-bright" href={localizePath("/", lang)}>{t.nav.home}</a></li>
+        <li><a class="hover:text-gilt-bright" href={localizePath("/blog/", lang)}>{t.nav.blog}</a></li>
+        <li><a class="hover:text-gilt-bright" href={`mailto:${profile.email}`}>{profile.email}</a></li>
+      </ul>
+    </div>
+
+    <p class="mt-10 border-t border-gilt/20 pt-6 text-sm">
+      © {year} {profile.shortName}. {t.footer.rights}
+    </p>
+  </div>
+</footer>

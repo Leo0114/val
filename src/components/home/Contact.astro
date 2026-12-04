@@ -1,0 +1,41 @@
+---
+import ContactForm from "@/components/contact/ContactForm";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { getProfile } from "@/data/profile";
+import type { Lang } from "@/i18n/ui";
+import { useTranslations } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const { email } = getProfile(lang);
+---
+
+<section id="contacto" aria-labelledby="contacto-titulo" class="on-vellum">
+  <div class="mx-auto grid max-w-6xl gap-16 px-5 py-24 sm:px-8 md:py-32 lg:grid-cols-12 lg:gap-12">
+    <div class="lg:col-span-5">
+      <SectionHeading lang={lang} section="contacto" tone="light" />
+      <p class="mt-8 max-w-[40ch] text-2xl leading-snug text-ink-soft italic">{t.contact.intro}</p>
+
+      <dl class="mt-12 grid gap-6">
+        <div>
+          <dt class="smallcaps text-claret">{t.contact.direct}</dt>
+          <dd class="mt-1">
+            <a href={`mailto:${email}`} class="ink-link font-display text-xl break-all text-ink sm:text-2xl">{email}</a>
+          </dd>
+        </div>
+        <div>
+          <dt class="smallcaps text-claret">{t.about.facts[0].label}</dt>
+          <dd class="mt-1 font-display text-xl text-ink sm:text-2xl">{t.contact.location}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="relative lg:col-span-7 lg:border-l lg:border-ink/20 lg:pl-12">
+      <ContactForm client:visible copy={t.contact.form} />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Staff from "@/components/ui/Staff.astro";
+import { resolveLang, localizePath, useTranslations } from "@/i18n/utils";
+
+const lang = resolveLang(Astro.url.pathname.startsWith("/en") ? "en" : Astro.currentLocale);
+const t = useTranslations(lang);
+---
+
+<Layout lang={lang} title={`${t.notFound.title} — Valeria Ayala`}>
+  <section class="stage-night">
+    <div class="mx-auto flex min-h-[70dvh] max-w-3xl flex-col items-center justify-center px-5 py-24 text-center sm:px-8">
+      <p class="font-display text-8xl text-gilt italic">404</p>
+      <h1 class="mt-4 font-script text-6xl text-vellum sm:text-7xl">{t.notFound.title}</h1>
+      <p class="mt-6 text-2xl text-mist italic">{t.notFound.text}</p>
+      <Staff animate="load" barline="final" class="mt-12 h-8 w-full max-w-sm text-gilt/50" />
+      <a href={localizePath("/", lang)} class="btn btn-gilt mt-12">{t.notFound.cta}</a>
+    </div>
+  </section>
+</Layout>

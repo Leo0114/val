@@ -1,0 +1,39 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { Lang } from "@/i18n/ui";
+import { formatDate, localizePath, useTranslations } from "@/i18n/utils";
+import { postSlug } from "@/lib/blog";
+
+interface Props {
+  posts: CollectionEntry<"blog">[];
+  lang: Lang;
+  class?: string;
+}
+
+const { posts, lang, class: className = "" } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<ol class:list={["border-t border-ink/20", className]}>
+  {
+    posts.map((post) => {
+      const href = localizePath(`/blog/${postSlug(post)}/`, lang);
+      return (
+        <li class="group relative grid gap-x-10 gap-y-2 border-b border-ink/20 py-8 md:grid-cols-[12rem_1fr]">
+          <p class="smallcaps text-ink-soft">
+            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang)}</time>
+            <span class="block text-claret">{t.blog.categories[post.data.category]}</span>
+          </p>
+          <div>
+            <h3 class="font-display text-2xl leading-snug text-ink transition-colors duration-300 group-hover:text-claret sm:text-3xl">
+              <a href={href} class="after:absolute after:inset-0">
+                {post.data.title}
+              </a>
+            </h3>
+            <p class="mt-2 max-w-[60ch] text-lg text-ink-soft">{post.data.description}</p>
+          </div>
+        </li>
+      );
+    })
+  }
+</ol>

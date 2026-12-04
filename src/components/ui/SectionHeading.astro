@@ -1,0 +1,56 @@
+---
+import type { SectionId, Lang } from "@/i18n/ui";
+import { useTranslations } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+  section: SectionId;
+  tone?: "dark" | "light";
+  align?: "start" | "center";
+  class?: string;
+}
+
+const { lang, section, tone = "dark", align = "start", class: className = "" } = Astro.props;
+const movement = useTranslations(lang).programme[section];
+const headingId = `${section}-titulo`;
+---
+
+<header
+  class:list={[
+    "grid gap-x-6 gap-y-2",
+    align === "center" ? "justify-items-center text-center" : "grid-cols-[auto_1fr] items-end",
+    className,
+  ]}
+>
+  <span
+    aria-hidden="true"
+    class:list={[
+      "font-display leading-[0.8] italic",
+      align === "center" ? "text-5xl" : "row-span-2 text-6xl sm:text-7xl md:text-8xl",
+      tone === "dark" ? "text-gilt" : "text-claret",
+    ]}
+  >
+    {
+      movement.numeral || (
+        <svg class="inline-block h-[0.6em] w-[0.9em]" viewBox="0 0 36 24" fill="none">
+          <path d="M3 22 C 3 6, 33 6, 33 22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="18" cy="19" r="3" fill="currentColor" />
+        </svg>
+      )
+    }
+  </span>
+  <h2
+    id={headingId}
+    class:list={[
+      "text-4xl leading-[1.05] font-medium tracking-[-0.02em] sm:text-5xl md:text-6xl",
+      tone === "dark" ? "text-vellum" : "text-ink",
+    ]}
+  >
+    {movement.title}
+  </h2>
+  <p class:list={["text-lg italic", tone === "dark" ? "text-mist" : "text-ink-soft"]}>
+    <span class="smallcaps not-italic">{movement.movement}</span>
+    <span aria-hidden="true" class="mx-2">·</span>
+    {movement.tempo}
+  </p>
+</header>

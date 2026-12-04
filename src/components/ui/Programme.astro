@@ -1,0 +1,40 @@
+---
+/** Índice del sitio con forma de programa de concierto: movimiento ……… tempo. */
+import { sectionIds, type Lang } from "@/i18n/ui";
+import { localizePath, useTranslations } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+  class?: string;
+  /** Cierra el <dialog> contenedor al navegar. */
+  closesDialog?: boolean;
+  tone?: "dark" | "light";
+}
+
+const { lang, class: className = "", closesDialog = false, tone = "dark" } = Astro.props;
+const light = tone === "light";
+const t = useTranslations(lang);
+const home = localizePath("/", lang);
+---
+
+<ol class:list={["grid gap-1", className]}>
+  {
+    sectionIds.map((id) => {
+      const m = t.programme[id];
+      return (
+        <li>
+          <a
+            href={`${home}#${id}`}
+            data-close-dialog={closesDialog ? "" : undefined}
+            class:list={["flex items-baseline gap-3 py-1.5 transition-colors duration-300", light ? "hover:text-claret" : "hover:text-gilt-bright"]}
+          >
+            <span class:list={["w-8 shrink-0 font-display italic", light ? "text-claret" : "text-gilt"]}>{m.numeral}</span>
+            <span class="font-display text-lg">{m.title}</span>
+            <span class="leader" aria-hidden="true" />
+            <span class:list={["shrink-0 text-base italic", light ? "text-ink-soft" : "text-mist"]}>{m.tempo}</span>
+          </a>
+        </li>
+      );
+    })
+  }
+</ol>

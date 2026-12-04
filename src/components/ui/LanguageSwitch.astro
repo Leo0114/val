@@ -1,0 +1,43 @@
+---
+import { languages, type Lang } from "@/i18n/ui";
+import { useTranslations } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+  alternates: Record<Lang, string>;
+  class?: string;
+}
+
+const { lang, alternates, class: className = "" } = Astro.props;
+const t = useTranslations(lang);
+const codes = Object.keys(languages) as Lang[];
+---
+
+<nav aria-label={t.a11y.language} class:list={["flex items-center gap-1 font-display text-sm", className]}>
+  {
+    codes.map((code, index) => (
+      <>
+        {index > 0 && (
+          <span aria-hidden="true" class="text-gilt-dim">
+            /
+          </span>
+        )}
+        {code === lang ? (
+          <span aria-current="true" class="px-1.5 py-2 text-gilt-bright">
+            {languages[code].short}
+          </span>
+        ) : (
+          <a
+            href={alternates[code]}
+            hreflang={code}
+            lang={code}
+            class="px-1.5 py-2 text-mist transition-colors hover:text-vellum"
+          >
+            <span class="sr-only">{languages[code].name}</span>
+            <span aria-hidden="true">{languages[code].short}</span>
+          </a>
+        )}
+      </>
+    ))
+  }
+</nav>

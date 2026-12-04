@@ -1,0 +1,59 @@
+---
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { activitiesBy, getProfile } from "@/data/profile";
+import type { Lang } from "@/i18n/ui";
+import { useTranslations } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const profile = getProfile(lang);
+const training = activitiesBy(profile, "pedagogy");
+---
+
+<section id="docencia" aria-labelledby="docencia-titulo" class="velvet">
+  <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+      <SectionHeading lang={lang} section="docencia" class="lg:col-span-6" />
+      <p class="max-w-[52ch] text-2xl leading-snug text-vellum/90 italic lg:col-span-6">{t.teaching.intro}</p>
+    </div>
+
+    <ul class="mt-16 grid gap-6 md:grid-cols-2">
+      {
+        profile.positions.map((position) => (
+          <li class="gilt-frame bg-claret-deep/50 p-8 sm:p-10">
+            <p class="smallcaps text-gilt">{position.period}</p>
+            <h3 class="mt-3 font-display text-3xl leading-tight text-vellum sm:text-4xl">{position.institution}</h3>
+            <p class="mt-2 text-xl text-mist italic">{position.role}</p>
+            <p class="mt-8 border-t border-gilt/30 pt-4 text-base text-mist">
+              <span class="smallcaps text-gilt">{t.teaching.reference}</span>
+              <span aria-hidden="true"> · </span>
+              {position.reference.name}, {position.reference.position}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-20">
+      <h3 class="smallcaps text-lg text-gilt">{t.teaching.training}</h3>
+      <ol class="mt-6 border-t border-gilt/30">
+        {
+          training.map((item) => (
+            <li class="grid gap-x-8 gap-y-1 border-b border-gilt/30 py-5 sm:grid-cols-[5rem_1fr_auto] sm:items-baseline">
+              <span class="font-display text-2xl text-gilt italic">{item.year}</span>
+              <p class="text-lg text-vellum">
+                <span class="smallcaps mr-2 text-gilt-bright">{item.type}</span>
+                {item.description}
+              </p>
+              {item.location && <span class="smallcaps text-sm text-mist">{item.location}</span>}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

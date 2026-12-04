@@ -1,0 +1,53 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/home/Hero.astro";
+import ProgrammeBand from "@/components/home/ProgrammeBand.astro";
+import About from "@/components/home/About.astro";
+import Education from "@/components/home/Education.astro";
+import Teaching from "@/components/home/Teaching.astro";
+import Research from "@/components/home/Research.astro";
+import Stages from "@/components/home/Stages.astro";
+import Bernstein from "@/components/home/Bernstein.astro";
+import Contact from "@/components/home/Contact.astro";
+import { getProfile } from "@/data/profile";
+import type { Lang } from "@/i18n/ui";
+import { localizePath, useTranslations } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const profile = getProfile(lang);
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.fullName,
+  alternateName: profile.shortName,
+  jobTitle: t.hero.roles.replaceAll(" · ", ", "),
+  nationality: profile.nationality,
+  email: `mailto:${profile.email}`,
+  url: new URL(localizePath("/", lang), Astro.site).toString(),
+  knowsLanguage: ["es", "en"],
+  alumniOf: [...new Set(profile.education.map((e) => e.institution))].map((name) => ({
+    "@type": "EducationalOrganization",
+    name,
+  })),
+  address: { "@type": "PostalAddress", addressLocality: "Oviedo", addressCountry: "ES" },
+};
+---
+
+<Layout lang={lang}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+  <Hero lang={lang} />
+  <ProgrammeBand lang={lang} />
+  <About lang={lang} />
+  <Education lang={lang} />
+  <Teaching lang={lang} />
+  <Research lang={lang} />
+  <Stages lang={lang} />
+  <Bernstein lang={lang} />
+  <Contact lang={lang} />
+</Layout>

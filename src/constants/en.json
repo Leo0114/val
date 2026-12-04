@@ -1,0 +1,194 @@
+{
+  "personal_info": {
+    "full_name": "Audrey Valeria Ayala Huertas",
+    "title": "Bachelor of Music",
+    "nationality": "Mexican",
+    "current_location": "Oviedo, Spain"
+  },
+  "contact": {
+    "email": "valeriayala@live.com.mx"
+  },
+  "education": [
+    {
+      "degree": "Master's Degree in Musical Heritage",
+      "institution": "University of Oviedo",
+      "location": "Oviedo, Spain",
+      "period": "2026-2027",
+      "status": "In progress (Admitted on final list)"
+    },
+    {
+      "degree": "Bachelor of Music",
+      "institution": "University Institute of Fine Arts, University of Colima",
+      "location": "Colima, Mexico",
+      "year": 2024,
+      "graduation_date": "February 2024",
+      "honors": "Honorable Mention",
+      "thesis": "Descriptivism in Edvard Grieg's (1843-1907) Lyric Pieces for Piano"
+    },
+    {
+      "degree": "Technical High School in Arts specializing in Music",
+      "institution": "University Institute of Fine Arts, University of Colima",
+      "location": "Colima, Mexico",
+      "year": 2018
+    }
+  ],
+  "work_experience": [
+    {
+      "role": "Piano Teacher",
+      "institution": "Centro Educación Musical Scarlatti",
+      "period": "2022 - present",
+      "reference": {
+        "name": "Belinda Rizo",
+        "position": "Director"
+      }
+    },
+    {
+      "role": "Piano Teacher",
+      "institution": "Petrof Academy Mx.",
+      "period": "2022 - 2025",
+      "reference": {
+        "name": "Vlada Zatine (Vassilieva)",
+        "position": "Director"
+      }
+    }
+  ],
+  "academic_and_musical_activities": [
+    {
+      "type": "Presentation",
+      "description": "Research Seminar within the Jesús C. Romero Chair taught by Dr. Rubén López-Cano",
+      "location": "Mexico City, Mexico",
+      "year": 2025
+    },
+    {
+      "type": "Course",
+      "description": "Management of Heritage and the Arts, authorized by Bocconi University",
+      "modality": "Online",
+      "year": 2025
+    },
+    {
+      "type": "Publication",
+      "description": "Article 'Rhetoric and Image' (Retórica e Imagen) in the university journal Perspectivas. Estudios sobre cultura, artes y fenómenos sociales",
+      "year": 2025
+    },
+    {
+      "type": "Course",
+      "description": "Introduction to German Opera, authorized by Dartmouth College",
+      "modality": "Online",
+      "year": 2025
+    },
+    {
+      "type": "Panel Discussion",
+      "description": "Participation in the panel discussion 'Stories that Inspire' (Historias que inspiran) at the University of Colima",
+      "location": "Colima, Mexico",
+      "year": 2024
+    },
+    {
+      "type": "Interview / Outreach",
+      "description": "Talks and interviews about her bachelor's thesis on media outlets such as Universo 94.9 and the program 'La última palabra'",
+      "year": 2024
+    },
+    {
+      "type": "Presentation",
+      "description": "II National Symposium of Student Researchers in the Arts at the Autonomous University of Querétaro",
+      "location": "Querétaro, Mexico",
+      "year": 2023
+    },
+    {
+      "type": "Presentation",
+      "description": "X National, VII International Colloquium on Higher Musical Education (CIEMNS 2023) at the Autonomous University of Aguascalientes. Topic: 'Cognitive organization and learning of musical material'",
+      "location": "Aguascalientes, Mexico",
+      "year": 2023
+    },
+    {
+      "type": "Conference",
+      "description": "Participation in the pedagogical conference 'Teaching Adapted to the Personal Goal' given by Randall Faber",
+      "location": "Jalisco, Mexico",
+      "year": 2023
+    },
+    {
+      "type": "Workshop",
+      "description": "Taught a Music Appreciation Workshop at Petrof Academy",
+      "location": "Colima, Mexico",
+      "year": 2022
+    },
+    {
+      "type": "Performer",
+      "description": "Charity Concert benefiting Pediatric Oncology patients at the State Cancer Institute",
+      "location": "Colima, Mexico",
+      "year": 2022
+    },
+    {
+      "type": "Musical Intervention",
+      "description": "First end-of-term recital at Centro de Iniciación Musical Scarlatti",
+      "location": "Colima, Mexico",
+      "year": 2022
+    },
+    {
+      "type": "Staff",
+      "description": "II Music Competition and Festival of Colima",
+      "location": "Colima, Mexico",
+      "year": 2021
+    },
+    {
+      "type": "Seminar",
+      "description": "Piano Pedagogy Seminar taught by Dr. Desireé González-Miller",
+      "modality": "Online",
+      "location": "Utah, United States",
+      "year": 2020
+    },
+    {
+      "type": "Course",
+      "description": "Introduction to globalization, non-formal education, and benefits of competencies developed through international mobility PROTON",
+      "location": "Mexico",
+      "year": 2020
+    },
+    {
+      "type": "Participation",
+      "description": "International Music Academy and Festival of Cremona",
+      "location": "Cremona, Italy",
+      "year": 2019
+    },
+    {
+      "type": "Performer",
+      "description": "Semper Music International Festival",
+      "location": "Schlern, Italy",
+      "year": 2017
+    },
+    {
+      "type": "Performer",
+      "description": "International Music Academy of Colima",
+      "location": "Colima, Mexico",
+      "year": 2017
+    },
+    {
+      "type": "Performer",
+      "description": "Music Academy and Festival of Tequila",
+      "location": "Tequila, Jalisco, Mexico",
+      "year": 2016
+    },
+    {
+      "type": "Performer",
+      "description": "International Music Academy and Festival of Tequila",
+      "location": "Tequila, Jalisco, Mexico",
+      "year": 2015
+    },
+    {
+      "type": "Performer",
+      "description": "X International Music Academy of Colima",
+      "location": "Colima, Mexico",
+      "year": 2014
+    }
+  ],
+  "languages": [
+    {
+      "language": "Spanish",
+      "level": "Native"
+    },
+    {
+      "language": "English",
+      "level": "C1",
+      "oral_level": "Intermediate",
+      "written_level": "Advanced"
+    }
+  ]
+}

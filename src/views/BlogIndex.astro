@@ -1,0 +1,43 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PostList from "@/components/blog/PostList.astro";
+import Staff from "@/components/ui/Staff.astro";
+import { getPosts } from "@/lib/blog";
+import type { Lang } from "@/i18n/ui";
+import { localizePath, useTranslations } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const posts = await getPosts(lang);
+---
+
+<Layout
+  lang={lang}
+  title={t.meta.blogTitle}
+  description={t.meta.blogDescription}
+  alternates={{ es: localizePath("/blog/", "es"), en: localizePath("/blog/", "en") }}
+>
+  <header class="stage-night">
+    <div class="mx-auto max-w-6xl px-5 pt-16 pb-14 sm:px-8 md:pt-24">
+      <h1 class="font-script text-[clamp(4rem,14vw,8rem)] leading-[0.9] text-gilt">{t.blog.heading}</h1>
+      <p class="mt-6 max-w-[48ch] text-2xl leading-snug text-mist italic">{t.blog.intro}</p>
+    </div>
+    <Staff animate="load" class="h-10 px-5 text-gilt/45 sm:px-8" />
+  </header>
+
+  <section class="on-vellum" aria-label={t.blog.allPosts}>
+    <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
+      {
+        posts.length > 0 ? (
+          <PostList posts={posts} lang={lang} />
+        ) : (
+          <p class="py-16 text-center text-2xl text-ink-soft italic">{t.blog.empty}</p>
+        )
+      }
+    </div>
+  </section>
+</Layout>

@@ -1,13 +1,295 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-@custom-variant dark (&:where(.dark,.dark *));
-
-
+/*
+  Mundo visual: un programa de concierto romántico.
+  Noche de sala (nocturne), terciopelo (claret), pan de oro (gilt)
+  y el papel del programa impreso (vellum) con tinta sepia (ink).
+*/
 @theme inline {
-    --color-primary: #013383;
-    --color-secondary: #233060;
-    --color-accent: #fab702;
-}
-    
+  --color-nocturne: #0d1120;
+  --color-nocturne-raised: #151b30;
+  --color-claret: #5c1527;
+  --color-claret-deep: #380b17;
+  --color-gilt: #c9a24e;
+  --color-gilt-bright: #e6cb82;
+  --color-gilt-dim: #8c7038;
+  --color-vellum: #f0e6cf;
+  --color-vellum-deep: #e2d3b2;
+  --color-ink: #24170f;
+  --color-ink-soft: #594334;
+  --color-mist: #cbc2b0;
 
+  --font-display: var(--font-bodoni), "Didot", "Bodoni 72", serif;
+  --font-serif: var(--font-garamond), "Garamond", "Georgia", serif;
+  --font-script: var(--font-pinyon), cursive;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  @view-transition {
+    navigation: auto;
+  }
+
+  html {
+    background-color: var(--color-nocturne);
+    color: var(--color-vellum);
+    font-family: var(--font-serif);
+    font-size: 112.5%;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 5rem;
+    scrollbar-color: var(--color-gilt-dim) var(--color-nocturne);
+    font-variant-numeric: oldstyle-nums proportional-nums;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  ::selection {
+    background-color: var(--color-gilt);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gilt-bright);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .on-vellum :focus-visible {
+    outline-color: var(--color-claret);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--color-gilt-bright);
+  }
+}
+
+@layer components {
+  /* Superficie de papel de programa */
+  .on-vellum {
+    background-color: var(--color-vellum);
+    color: var(--color-ink);
+    scrollbar-color: var(--color-ink-soft) var(--color-vellum);
+  }
+
+  .on-vellum ::selection {
+    background-color: var(--color-claret);
+    color: var(--color-vellum);
+  }
+
+  .on-vellum input,
+  .on-vellum textarea,
+  .on-vellum select {
+    caret-color: var(--color-claret);
+  }
+
+  /* Terciopelo con luz de escenario */
+  .velvet {
+    background-color: var(--color-claret-deep);
+    background-image:
+      radial-gradient(120% 70% at 50% 0%, color-mix(in oklab, var(--color-claret) 85%, white 4%) 0%, transparent 70%),
+      radial-gradient(90% 60% at 50% 120%, var(--color-nocturne) 0%, transparent 70%);
+  }
+
+  /* Noche de sala con candilejas */
+  .stage-night {
+    background-color: var(--color-nocturne);
+    background-image:
+      radial-gradient(70% 55% at 70% 35%, color-mix(in oklab, var(--color-claret) 55%, transparent) 0%, transparent 70%),
+      radial-gradient(60% 40% at 15% 100%, color-mix(in oklab, var(--color-gilt) 10%, transparent) 0%, transparent 70%);
+  }
+
+  /* Marco de pan de oro: doble filete */
+  .gilt-frame {
+    border: 1px solid var(--color-gilt);
+    outline: 1px solid color-mix(in oklab, var(--color-gilt) 55%, transparent);
+    outline-offset: -7px;
+  }
+
+  /* Versalitas de imprenta */
+  .smallcaps {
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.12em;
+    font-variant-numeric: lining-nums;
+  }
+
+  /* Líneas de puntos del programa (título ……… tempo) */
+  .leader {
+    flex: 1 1 auto;
+    min-width: 1.5rem;
+    border-bottom: 1px dotted currentColor;
+    opacity: 0.45;
+    transform: translateY(-0.3em);
+  }
+
+  /* Enlace de texto con subrayado que se dibuja */
+  .ink-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    text-decoration: none;
+    transition: background-size 0.5s var(--ease-out-expo);
+  }
+
+  @media (hover: hover) {
+    .ink-link:hover {
+      background-size: 0% 1px;
+      background-position: 100% 100%;
+    }
+  }
+
+  /* Pentagrama: las líneas se trazan como tinta sobre el papel */
+  .staff-line {
+    transform-origin: left center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .staff-draw .staff-line {
+      animation: staff-ink 1.8s var(--ease-out-expo) both;
+      animation-delay: calc(var(--i, 0) * 110ms + 250ms);
+    }
+
+    @supports (animation-timeline: view()) {
+      .staff-scroll .staff-line {
+        animation: staff-ink linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 40%;
+      }
+    }
+  }
+
+  /* Botones del mundo: placas grabadas */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.6rem;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.35s var(--ease-out-expo),
+      color 0.35s var(--ease-out-expo),
+      box-shadow 0.35s var(--ease-out-expo);
+  }
+
+  .btn-gilt {
+    background-color: var(--color-gilt);
+    color: var(--color-ink);
+    box-shadow: 0 10px 30px -12px color-mix(in oklab, var(--color-gilt) 70%, transparent);
+  }
+
+  .btn-gilt:hover {
+    background-color: var(--color-gilt-bright);
+  }
+
+  .btn-outline {
+    color: var(--color-gilt-bright);
+    box-shadow: inset 0 0 0 1px var(--color-gilt);
+  }
+
+  .btn-outline:hover {
+    background-color: color-mix(in oklab, var(--color-gilt) 14%, transparent);
+  }
+
+  .btn-claret {
+    background-color: var(--color-claret);
+    color: var(--color-vellum);
+  }
+
+  .btn-claret:hover {
+    background-color: var(--color-claret-deep);
+  }
+
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+}
+
+@keyframes staff-ink {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Tipografía de lectura del cuaderno (sobre papel) */
+@utility prose-post {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-lead: var(--color-ink-soft);
+  --tw-prose-links: var(--color-claret);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-counters: var(--color-claret);
+  --tw-prose-bullets: var(--color-claret);
+  --tw-prose-hr: color-mix(in oklab, var(--color-ink) 20%, transparent);
+  --tw-prose-quotes: var(--color-claret);
+  --tw-prose-quote-borders: var(--color-claret);
+  --tw-prose-captions: var(--color-ink-soft);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-th-borders: color-mix(in oklab, var(--color-ink) 25%, transparent);
+  --tw-prose-td-borders: color-mix(in oklab, var(--color-ink) 15%, transparent);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.7;
+
+  & :where(h2, h3) {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  & :where(blockquote) {
+    border-left-width: 1px;
+    font-family: var(--font-display);
+    font-size: 1.5em;
+    line-height: 1.3;
+    font-weight: 400;
+  }
+
+  & :where(blockquote p::before, blockquote p::after) {
+    content: none;
+  }
+
+  & > :where(p:first-of-type)::first-letter {
+    float: left;
+    margin: 0.1em 0.12em 0 0;
+    font-family: var(--font-display);
+    font-size: 4.2em;
+    line-height: 0.8;
+    color: var(--color-claret);
+  }
+}

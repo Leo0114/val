@@ -1,0 +1,25 @@
+---
+/**
+ * Pentagrama decorativo: cinco líneas que se trazan como tinta de izquierda a derecha.
+ * - animate="load": al cargar (hero)
+ * - animate="scroll": al entrar en pantalla (separadores)
+ * - barline: barra simple ("single") o doble barra final ("final").
+ */
+interface Props {
+  animate?: "load" | "scroll" | "none";
+  barline?: "none" | "single" | "final";
+  class?: string;
+}
+
+const { animate = "scroll", barline = "none", class: className = "" } = Astro.props;
+const lines = [0, 1, 2, 3, 4];
+const animationClass = animate === "load" ? "staff-draw" : animate === "scroll" ? "staff-scroll" : "";
+---
+
+<div class:list={["flex items-stretch", animationClass, className]} aria-hidden="true">
+  <div class="flex flex-1 flex-col justify-between">
+    {lines.map((i) => <span class="staff-line block h-px bg-current" style={`--i:${i}`} />)}
+  </div>
+  {barline !== "none" && <span class="w-px shrink-0 bg-current" />}
+  {barline === "final" && <span class="ml-1 w-1.5 shrink-0 bg-current" />}
+</div>

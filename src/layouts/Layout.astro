@@ -1,30 +1,88 @@
 ---
-import "../styles/global.css";
-import { ClientRouter } from "astro:transitions";
+import "@/styles/global.css";
+import { Font, getImage } from "astro:assets";
 import { SEO } from "astro-seo";
+import Navbar from "@/components/Navbar.astro";
+import Footer from "@/components/Footer.astro";
+import ScrollTop from "@/components/shared/ScrollTop.astro";
+import portrait from "@/assets/val.jpg";
+import { languages, type Lang } from "@/i18n/ui";
+import { localizePath, useTranslations } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** Rutas equivalentes en cada idioma (sin dominio). */
+  alternates?: Partial<Record<Lang, string>>;
+  type?: "website" | "article";
+  article?: { publishedTime?: string; modifiedTime?: string; tags?: string[]; authors?: string[] };
+}
+
+const { lang, title, description, alternates, type = "website", article } = Astro.props;
+const t = useTranslations(lang);
+
+const pageTitle = title ?? t.meta.title;
+const pageDescription = description ?? t.meta.description;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const paths: Record<Lang, string> = {
+  es: alternates?.es ?? localizePath("/", "es"),
+  en: alternates?.en ?? localizePath("/", "en"),
+};
+
+const ogImage = await getImage({ src: portrait, width: 640, format: "jpg" });
+const ogImageUrl = new URL(ogImage.src, Astro.site).toString();
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1120" />
+    <meta name="color-scheme" content="dark light" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <ClientRouter />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Font cssVariable="--font-bodoni" preload />
+    <Font cssVariable="--font-garamond" preload />
+    <Font cssVariable="--font-pinyon" />
+    <SEO
+      title={pageTitle}
+      description={pageDescription}
+      canonical={canonical}
+      languageAlternates={[
+        ...(Object.keys(languages) as Lang[]).map((code) => ({
+          href: new URL(paths[code], Astro.site),
+          hrefLang: languages[code].hreflang,
+        })),
+        { href: new URL(paths.es, Astro.site), hrefLang: "x-default" },
+      ]}
+      openGraph={{
+        basic: { title: pageTitle, type, image: ogImageUrl, url: canonical },
+        optional: {
+          description: pageDescription,
+          locale: languages[lang].ogLocale,
+          siteName: "Valeria Ayala",
+        },
+        image: { alt: t.hero.portraitAlt, width: ogImage.attributes.width, height: ogImage.attributes.height },
+        article: type === "article" ? article : undefined,
+      }}
+      twitter={{ card: "summary_large_image", title: pageTitle, description: pageDescription, image: ogImageUrl }}
+    />
     <meta name="generator" content={Astro.generator} />
-    <title>Astro Basics</title>
   </head>
-  <body>
-    <slot />
+  <body class="min-h-dvh bg-nocturne">
+    <a
+      href="#contenido"
+      class="btn btn-gilt sr-only z-[60] focus:not-sr-only focus:fixed focus:top-3 focus:left-3">{t.a11y.skip}</a
+    >
+    <Navbar lang={lang} alternates={paths} />
+    <main id="contenido" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <ScrollTop label={t.a11y.backToTop} />
   </body>
 </html>
-
-<style>
-  html,
-  body {
-    margin: 0;
-    width: 100%;
-    height: 100%;
-  }
-</style>
