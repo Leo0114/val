@@ -2,6 +2,8 @@
 import ContactForm from "@/components/contact/ContactForm";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { getProfile } from "@/data/profile";
+import { getLegalHolder } from "@/data/legal";
+import { formPrivacyNotice } from "@/i18n/legal";
 import type { Lang } from "@/i18n/ui";
 import { dossierPath, useTranslations } from "@/i18n/utils";
 
@@ -12,6 +14,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const { email } = getProfile(lang);
+const privacy = formPrivacyNotice(lang, getLegalHolder(lang));
 ---
 
 <section id="contacto" aria-labelledby="contacto-titulo" class="on-vellum">
@@ -53,7 +56,7 @@ const { email } = getProfile(lang);
     </div>
 
     <div class="relative lg:col-span-7 lg:border-l lg:border-ink/20 lg:pl-12">
-      <ContactForm client:visible copy={t.contact.form} />
+      <ContactForm client:visible copy={t.contact.form} privacy={privacy} />
     </div>
   </div>
 </section>

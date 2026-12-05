@@ -97,7 +97,7 @@ interface Dictionary {
     categories: { article: string; research: string };
     allPosts: string;
   };
-  footer: { tagline: string; fine: string; rights: string };
+  footer: { tagline: string; fine: string; rights: string; privacy: string; notice: string };
   notFound: { title: string; text: string; cta: string };
 }
 
@@ -275,6 +275,8 @@ export const ui: Record<Lang, Dictionary> = {
       tagline: "Pianista, pedagoga e investigadora musical",
       fine: "Fine",
       rights: "Todos los derechos reservados.",
+      privacy: "Política de privacidad",
+      notice: "Aviso legal",
     },
     notFound: {
       title: "Compás de silencio",
@@ -451,6 +453,8 @@ export const ui: Record<Lang, Dictionary> = {
       tagline: "Pianist, piano teacher and music researcher",
       fine: "Fine",
       rights: "All rights reserved.",
+      privacy: "Privacy policy",
+      notice: "Legal notice",
     },
     notFound: {
       title: "A bar of rest",

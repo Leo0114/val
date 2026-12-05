@@ -1,6 +1,7 @@
 ---
 import Staff from "@/components/ui/Staff.astro";
 import { getProfile } from "@/data/profile";
+import { legalPaths } from "@/data/legal";
 import type { Lang } from "@/i18n/ui";
 import { dossierPath, localizePath, useTranslations } from "@/i18n/utils";
 
@@ -34,8 +35,12 @@ const year = new Date().getFullYear();
       </ul>
     </div>
 
-    <p class="mt-10 border-t border-gilt/20 pt-6 text-sm">
-      © {year} {profile.shortName}. {t.footer.rights}
-    </p>
+    <div class="mt-10 flex flex-col gap-3 border-t border-gilt/20 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {profile.shortName}. {t.footer.rights}</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-1">
+        <li><a class="inline-block py-1.5 transition-colors hover:text-gilt-bright active:opacity-70" href={legalPaths.privacy[lang]}>{t.footer.privacy}</a></li>
+        <li><a class="inline-block py-1.5 transition-colors hover:text-gilt-bright active:opacity-70" href={legalPaths.notice[lang]}>{t.footer.notice}</a></li>
+      </ul>
+    </div>
   </div>
 </footer>

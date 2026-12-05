@@ -789,6 +789,39 @@
   }
 }
 
+@layer components {
+  /* ——— Textos legales sobre papel ——— */
+  .legal-copy {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-ink);
+    max-width: 68ch;
+  }
+
+  @media (min-width: 40rem) {
+    .legal-copy {
+      font-size: 1.125rem;
+    }
+  }
+
+  .legal-copy a:not(.ink-link) {
+    color: var(--color-claret);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--color-claret) 45%, transparent);
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 0.25s var(--ease-out-expo);
+    overflow-wrap: anywhere;
+  }
+
+  .legal-copy a:not(.ink-link):hover {
+    text-decoration-color: currentColor;
+  }
+
+  .legal-copy strong {
+    font-weight: 600;
+  }
+}
+
 /* Tipografía de lectura del cuaderno (sobre papel) */
 @utility prose-post {
   --tw-prose-body: var(--color-ink);

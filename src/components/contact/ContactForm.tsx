@@ -2,6 +2,7 @@ import { useId, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactReasons, createContactSchema, type ContactInput } from "@/lib/contact";
+import type { FormPrivacyNotice } from "@/i18n/legal";
 
 export interface ContactFormCopy {
   name: string;
@@ -18,6 +19,8 @@ export interface ContactFormCopy {
 
 interface Props {
   copy: ContactFormCopy;
+  /** Primera capa informativa del RGPD (art. 13), junto al botón de envío. */
+  privacy: FormPrivacyNotice;
   endpoint?: string;
 }
 
@@ -28,7 +31,7 @@ const fieldClass = "field-well";
 const labelClass = "smallcaps block text-base text-claret";
 const errorClass = "mt-2 text-base text-claret italic";
 
-export default function ContactForm({ copy, endpoint = "/api/contact" }: Props) {
+export default function ContactForm({ copy, privacy, endpoint = "/api/contact" }: Props) {
   const id = useId();
   const [status, setStatus] = useState<Status>("idle");
   const schema = useMemo(() => createContactSchema(copy.errors), [copy.errors]);
@@ -147,6 +150,27 @@ export default function ContactForm({ copy, endpoint = "/api/contact" }: Props) 
         <label htmlFor={fieldId("website")}>Website</label>
         <input id={fieldId("website")} type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
       </div>
+
+      <aside aria-labelledby={`${id}-privacy`} className="border-y border-ink/20 py-4 text-[0.9375rem] leading-relaxed text-ink-soft">
+        <h3 id={`${id}-privacy`} className="smallcaps text-sm text-claret">
+          {privacy.title}
+        </h3>
+        <dl className="mt-2 grid gap-x-4 gap-y-1.5 sm:grid-cols-[auto_1fr] sm:gap-y-1">
+          {privacy.rows.map((row) => (
+            <div key={row.label} className="sm:contents">
+              <dt className="inline font-display text-ink after:content-[':_'] sm:block sm:after:content-none">{row.label}</dt>
+              <dd className="inline break-words sm:block">{row.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-2">
+          {privacy.more}{" "}
+          <a href={privacy.href} className="text-claret underline decoration-claret/45 underline-offset-[0.2em] transition-colors hover:decoration-claret">
+            {privacy.linkLabel}
+          </a>
+          .
+        </p>
+      </aside>
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
         <button type="submit" className="btn btn-claret" disabled={isSubmitting} aria-busy={isSubmitting}>
