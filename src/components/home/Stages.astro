@@ -35,7 +35,7 @@ const cities = [...new Set(stages.map((s) => s.location?.split(",")[0]?.trim()).
     <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
       <div class="lg:col-span-7">
         <SectionHeading lang={lang} section="escenarios" />
-        <p class="mt-10 max-w-[48ch] text-2xl leading-snug text-mist italic">{t.stages.intro}</p>
+        <p class="mt-10 max-w-[48ch] text-xl leading-snug sm:text-2xl text-mist italic">{t.stages.intro}</p>
       </div>
       <Painting
         src={flute}

@@ -30,7 +30,3 @@ Hablamos de *descriptivismo* cuando la música busca evocar algo que está fuera
 Para quien enseña piano, estas piezas son una puerta privilegiada: la imagen ayuda al alumno a decidir el carácter, el toque y el pedal antes de preocuparse por la nota exacta. El descriptivismo no es solo un problema histórico; es también una herramienta pedagógica.
 
 El ciclo termina como empezó: la melodía de *Arietta* (Op. 12 n.º 1) regresa transformada en *Recuerdos* (Op. 71 n.º 7). Treinta y cuatro años de música caben en ese eco.
-
----
-
-*Esta entrada es un ejemplo del cuaderno: sustitúyela o edítala desde `src/content/blog/`.*

@@ -30,7 +30,3 @@ We speak of *descriptivism* when music seeks to evoke something outside itself: 
 For a piano teacher these pieces are a privileged door: the image helps the student decide character, touch and pedalling before worrying about the exact note. Descriptivism is not only a historical question; it is also a teaching tool.
 
 The cycle ends as it began: the melody of *Arietta* (Op. 12 No. 1) returns transformed in *Remembrances* (Op. 71 No. 7). Thirty-four years of music fit inside that echo.
-
----
-
-*This entry is a notebook example: replace or edit it in `src/content/blog/`.*

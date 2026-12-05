@@ -23,8 +23,8 @@ interface Props {
 
 type Status = "idle" | "success" | "error";
 
-const fieldClass =
-  "mt-2 w-full border-0 border-b border-ink/40 bg-transparent px-0 py-2 text-xl text-ink transition-colors duration-300 placeholder:text-ink-soft/70 focus:border-claret focus:ring-0 focus:outline-none aria-[invalid=true]:border-claret";
+// Pozo de papel tintado: se distingue del fondo sin perder el aire de programa impreso.
+const fieldClass = "field-well";
 const labelClass = "smallcaps block text-base text-claret";
 const errorClass = "mt-2 text-base text-claret italic";
 
@@ -115,7 +115,7 @@ export default function ContactForm({ copy, endpoint = "/api/contact" }: Props) 
           {contactReasons.map((reason, index) => (
             <label key={reason} className="cursor-pointer">
               <input type="radio" value={reason} className="peer sr-only" {...register("reason")} />
-              <span className="inline-flex min-h-11 items-center border border-ink/30 px-4 py-2 text-lg text-ink transition-colors duration-300 peer-checked:border-claret peer-checked:bg-claret peer-checked:text-vellum peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-claret hover:border-claret">
+              <span className="inline-flex min-h-11 items-center border border-ink/30 bg-vellum-deep/40 px-4 py-2 text-base text-ink transition-colors sm:text-lg duration-300 peer-checked:border-claret peer-checked:bg-claret peer-checked:text-vellum peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-claret hover:border-claret">
                 {copy.reasons[index]}
               </span>
             </label>
@@ -130,7 +130,7 @@ export default function ContactForm({ copy, endpoint = "/api/contact" }: Props) 
         <textarea
           id={fieldId("message")}
           rows={5}
-          className={`${fieldClass} resize-y`}
+          className={`${fieldClass} min-h-36 resize-y`}
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={describedBy("message")}
           {...register("message")}

@@ -19,10 +19,30 @@ const isBlog = Astro.url.pathname.includes("/blog");
 ---
 
 <header class="sticky top-0 z-40 border-b border-gilt/25 bg-nocturne/80 backdrop-blur-xl backdrop-saturate-150 [@media(prefers-reduced-transparency:reduce)]:bg-nocturne">
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-8">
-    <a href={home} class="group flex items-baseline gap-1 text-vellum" aria-label={`Valeria Ayala — ${t.nav.home}`}>
-      <span class="font-script text-4xl leading-none text-candle transition-colors group-hover:text-gilt-bright">V</span>
-      <span class="font-display text-base tracking-[0.16em] uppercase sm:text-lg sm:tracking-[0.2em]">Ayala</span>
+  <!--
+    < lg: programa (izq.) · monograma centrado · Escribirle (der., desde sm).
+    ≥ lg: monograma · navegación · idioma, dossier y Escribirle.
+  -->
+  <div class="mx-auto grid h-14 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-3 sm:h-16 sm:px-8 lg:flex lg:justify-between">
+    <button
+      type="button"
+      class="programme-toggle group -ml-1 flex h-11 min-w-11 items-center gap-2.5 justify-self-start px-2 font-display text-sm tracking-[0.12em] text-gilt-bright uppercase lg:hidden"
+      aria-haspopup="dialog"
+      aria-controls="programme-dialog"
+      aria-expanded="false"
+      data-open-programme
+    >
+      <svg class="h-4 w-5 shrink-0" viewBox="0 0 20 16" fill="none" aria-hidden="true">
+        <path class="programme-toggle-line" d="M0 2h20" stroke="currentColor" stroke-width="1.5"></path>
+        <path class="programme-toggle-line" d="M0 8h20" stroke="currentColor" stroke-width="1.5"></path>
+        <path class="programme-toggle-line" d="M0 14h13" stroke="currentColor" stroke-width="1.5"></path>
+      </svg>
+      <span class="sr-only md:not-sr-only">{t.programme.title}</span>
+    </button>
+
+    <a href={home} class="group flex items-baseline gap-1 justify-self-center text-vellum lg:justify-self-auto" aria-label={`Valeria Ayala — ${t.nav.home}`}>
+      <span class="font-script text-[2rem] leading-none text-candle transition-colors group-hover:text-gilt-bright sm:text-4xl">V</span>
+      <span class="font-display text-base tracking-[0.18em] uppercase sm:text-lg sm:tracking-[0.2em]">Ayala</span>
     </a>
 
     <nav aria-label={t.a11y.mainNav} class="hidden lg:block">
@@ -54,8 +74,8 @@ const isBlog = Astro.url.pathname.includes("/blog");
       </ul>
     </nav>
 
-    <div class="flex items-center gap-1 sm:gap-4">
-      <LanguageSwitch lang={lang} alternates={alternates} />
+    <div class="flex items-center gap-4 justify-self-end">
+      <LanguageSwitch lang={lang} alternates={alternates} class="hidden lg:flex" />
       <a
         href={dossierPath(lang)}
         download
@@ -69,18 +89,6 @@ const isBlog = Astro.url.pathname.includes("/blog");
       <a href={`${home}#contacto`} class="btn btn-gilt hidden min-h-10 px-4 py-2 text-xs sm:inline-flex">
         {t.nav.contact}
       </a>
-      <button
-        type="button"
-        class="flex h-11 items-center gap-2 pl-2 font-display text-sm tracking-[0.1em] text-gilt-bright uppercase lg:hidden"
-        aria-haspopup="dialog"
-        aria-controls="programme-dialog"
-        data-open-programme
-      >
-        <svg class="h-4 w-5" viewBox="0 0 20 16" fill="none" aria-hidden="true">
-          <path d="M0 2h20M0 8h20M0 14h13" stroke="currentColor" stroke-width="1.5"></path>
-        </svg>
-        <span>{t.programme.title}</span>
-      </button>
     </div>
   </div>
 </header>
@@ -88,16 +96,18 @@ const isBlog = Astro.url.pathname.includes("/blog");
 <dialog
   id="programme-dialog"
   aria-labelledby="programme-dialog-title"
-  class="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-nocturne/80"
+  class="programme-dialog m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0"
 >
-  <div class="stage-night ml-auto flex h-full w-full max-w-md flex-col overflow-y-auto border-l border-gilt/40 px-6 py-6 text-vellum">
-    <div class="flex items-center justify-between">
+  <div
+    class="programme-panel stage-night flex h-full w-full max-w-md flex-col overflow-y-auto overscroll-contain border-r border-gilt/40 px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-vellum sm:px-8"
+  >
+    <div class="programme-item flex items-center justify-between gap-4" style="--i:0">
       <p id="programme-dialog-title" class="font-display text-sm tracking-[0.3em] text-gilt uppercase">
         {t.programme.title}
       </p>
       <button
         type="button"
-        class="flex h-11 w-11 items-center justify-center text-gilt-bright"
+        class="-mr-2 flex h-11 w-11 items-center justify-center text-gilt-bright transition-transform duration-300 active:scale-90"
         aria-label={t.a11y.closeMenu}
         data-close-dialog
       >
@@ -106,27 +116,86 @@ const isBlog = Astro.url.pathname.includes("/blog");
         </svg>
       </button>
     </div>
-    <p class="mt-8 font-script text-5xl text-gilt">Valeria Ayala</p>
-    <p class="mt-1 text-mist italic">{t.programme.venue}</p>
-    <div class="my-6 h-px bg-gilt/40"></div>
-    <Programme lang={lang} closesDialog />
-    <div class="my-6 h-px bg-gilt/40"></div>
-    <a href={blog} data-close-dialog class="py-1.5 font-display text-lg hover:text-gilt-bright">{t.nav.blog}</a>
-    <a href={dossierPath(lang)} download class="py-1.5 font-display text-lg hover:text-gilt-bright">{t.nav.dossier}</a>
-    <a href={`${home}#contacto`} data-close-dialog class="btn btn-gilt mt-auto">{t.nav.contact}</a>
+
+    <div class="programme-item mt-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-3" style="--i:1">
+      <div>
+        <p class="font-script text-[2.75rem] leading-[1.1] text-gilt sm:text-5xl">Valeria Ayala</p>
+        <p class="mt-1 text-base text-mist italic">{t.programme.venue}</p>
+      </div>
+      <LanguageSwitch lang={lang} alternates={alternates} class="mb-1" />
+    </div>
+
+    <div class="programme-rule my-5 h-px shrink-0 bg-gilt/40" style="--i:2"></div>
+    <div class="programme-item" style="--i:3">
+      <Programme lang={lang} closesDialog compact />
+    </div>
+    <div class="programme-rule my-5 h-px shrink-0 bg-gilt/40" style="--i:4"></div>
+
+    <div class="programme-item grid" style="--i:5">
+      <a href={blog} data-close-dialog class="py-2 font-display text-lg hover:text-gilt-bright">{t.nav.blog}</a>
+      <a href={dossierPath(lang)} download class="flex items-center gap-2.5 py-2 font-display text-lg hover:text-gilt-bright">
+        <svg class="h-3.5 w-3.5 text-gilt" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 1.5v9M4 7l4 4 4-4M2 14.5h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        {t.nav.dossier}
+      </a>
+    </div>
+    <a href={`${home}#contacto`} data-close-dialog class="programme-item btn btn-gilt mt-auto shrink-0" style="--i:6">
+      {t.nav.contact}
+    </a>
   </div>
 </dialog>
 
 <script>
   const dialog = document.getElementById("programme-dialog") as HTMLDialogElement | null;
+  const toggle = document.querySelector<HTMLButtonElement>("[data-open-programme]");
+  const panel = dialog?.querySelector<HTMLElement>(".programme-panel");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  document.querySelector("[data-open-programme]")?.addEventListener("click", () => dialog?.showModal());
+  function open() {
+    if (!dialog || dialog.open) return;
+    delete dialog.dataset.closing;
+    dialog.showModal();
+    toggle?.setAttribute("aria-expanded", "true");
+  }
+
+  // Cierra con la misma cortina con la que abre; sin animación si se pide menos movimiento.
+  function closeProgramme() {
+    if (!dialog?.open || dialog.dataset.closing !== undefined) return;
+    toggle?.setAttribute("aria-expanded", "false");
+    if (reducedMotion.matches || !panel) {
+      dialog.close();
+      return;
+    }
+    dialog.dataset.closing = "";
+    const finish = () => {
+      panel.removeEventListener("transitionend", onEnd);
+      clearTimeout(fallback);
+      delete dialog.dataset.closing;
+      dialog.close();
+    };
+    const onEnd = (event: TransitionEvent) => {
+      if (event.target === panel && event.propertyName === "translate") finish();
+    };
+    const fallback = window.setTimeout(finish, 500);
+    panel.addEventListener("transitionend", onEnd);
+  }
+
+  toggle?.addEventListener("click", open);
 
   dialog?.addEventListener("click", (event) => {
     const target = event.target as Element;
     // Clic en el fondo (fuera del panel) o en un enlace/botón que cierra.
-    if (target === dialog || target.closest("[data-close-dialog]")) dialog.close();
+    if (target === dialog || target.closest("[data-close-dialog]")) closeProgramme();
   });
+
+  // Escape: animar el cierre en lugar del cierre seco del navegador.
+  dialog?.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeProgramme();
+  });
+
+  dialog?.addEventListener("close", () => toggle?.setAttribute("aria-expanded", "false"));
 
   // Si se pasa a escritorio con el programa abierto, se cierra.
   window.matchMedia("(min-width: 64rem)").addEventListener("change", (e) => {
