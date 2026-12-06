@@ -87,8 +87,10 @@
     }
   }
 
+  /* Sin JS, los anclajes viajan con suavidad nativa. Con Lenis activo, él lleva
+     el desplazamiento: el smooth nativo se apaga para que no compitan. */
   @media (prefers-reduced-motion: no-preference) {
-    html {
+    html:not(.lenis) {
       scroll-behavior: smooth;
     }
   }

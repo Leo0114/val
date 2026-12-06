@@ -104,5 +104,9 @@ const ogImageUrl = new URL(ogImage.src, Astro.site).toString();
       <slot />
     </main>
     <Footer lang={lang} />
+    <script>
+      import { initSmoothScroll } from "@/lib/smooth-scroll";
+      initSmoothScroll();
+    </script>
   </body>
 </html>
